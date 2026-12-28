@@ -34,3 +34,17 @@ Sources are issuer or exchange pages found by web search on 28 December 2026. No
 | Spain | IS0P.DE | ^IBEX |
 
 Next: rule 3.2 (zero-return days and gaps), checked on the bond ETFs alone, before any equity series is downloaded.
+
+## Rule 3.2: liquidity, bond ETFs only (28 December 2026, about 23:40)
+
+Bond ETF closes downloaded from Yahoo, 2 January 2013 to 30 September 2026 (`a10_bond_liquidity.csv`). No equity series for any hold-out market has been downloaded.
+
+| Market | Ticker | Observations | Zero-return days | Longest gap (weekdays) | Admitted |
+|---|---|---|---|---|---|
+| Switzerland | CSBGC0.SW | 3,449 | 2.8% | 3 | Yes |
+| Korea | 148070.KS | 3,340 | 1.1% | 6 | Yes |
+| Italy | IITB.MI | 3,426 | 1.3% | 4 | Yes |
+| France | IFRB.AS | 3,509 | 1.3% | 3 | Yes |
+| Spain | IS0P.DE | 3,489 | 0.9% | 3 | Yes |
+
+All five markets are admitted. The hold-out is Switzerland, Korea, Italy, France and Spain.
