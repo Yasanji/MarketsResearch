@@ -49,7 +49,7 @@ Bond ETF closes downloaded from Yahoo, 2 January 2013 to 30 September 2026 (`a10
 
 All five markets are admitted. The hold-out is Switzerland, Korea, Italy, France and Spain.
 
-## Widened hold-out (29 December 2026, about 00:05; bond prices only)
+## Widened hold-out (28 December 2026, 23:59; bond prices only)
 
 | Leg | Ticker | Window | Zero-return days | Longest gap | Admitted |
 |---|---|---|---|---|---|
