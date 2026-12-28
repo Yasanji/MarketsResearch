@@ -6,6 +6,8 @@ Revised 28 December 2026 at about 23:40, still before any hold-out data: date fi
 
 Revised again at about 23:55, still before any hold-out equity data: a power statement for the hold-out (Section 5), a timing test of the post-2023 change (C18), and three descriptive analyses (Section 7a).
 
+Revised a third time at about 00:05 on 29 December, still before any hold-out equity data: the hold-out widened with six euro-area markets on a euro-area government bond leg (Section 3a), Japan screened and excluded on liquidity, and the data requirements for every series written out (Section 3b).
+
 This document is the single statement of the design and replaces, as the single statement of the design, `AMENDMENT10.md` (PR #7), `A10_SCREEN.md` with clarification 10.1 (PR #8), `AMENDMENT10_2.md` (PR #9) and `AMENDMENT10_3.md` (PR #10). Those files stay in the repository as the dated record. Where they differ from this document, this document holds.
 
 ## 1. Design in brief
@@ -13,7 +15,7 @@ This document is the single statement of the design and replaces, as the single 
 The study has ten markets in two samples.
 
 - **Discovery sample (seen):** the US, UK, Germany, Canada and Australia, 1999 to 2026. Every result on these markets under Amendments 1 to 8, and every check in Section 7, has been seen. They are reported as discovery and replication, not as confirmation.
-- **Hold-out sample (unseen):** Switzerland, Korea, Italy, France and Spain, from 2014 to 2026, admitted by the screen in Section 3. No price data for these markets had been downloaded when this document was committed. The confirmatory tests in Section 5 are run on the hold-out once.
+- **Hold-out sample (unseen):** Switzerland, Korea, Italy, France and Spain (Section 3) and the Netherlands, Belgium, Austria, Finland, Ireland and Portugal (Section 3a), from 2014 to 2026. No price data for these markets had been downloaded when this document was committed. The confirmatory tests in Section 5 are run on the hold-out once.
 
 - **Pooled ten-market test (secondary):** H1 to H4 on all ten markets together, as a summary, with the same inference. The discovery results are shown on both bond-return bases (with and without carry).
 
@@ -39,6 +41,32 @@ Do local rebalancing signals predict next-day local equity-minus-bond returns, h
    Excluded: Japan, Sweden and New Zealand (bond ETFs listed after 2013; Sweden's also holds mortgage bonds); Hong Kong and Singapore (funds hold quasi-government and supranational bonds); the Netherlands, Austria, Belgium and Finland (funds closed in 2017); Norway, Denmark and Ireland (no candidate).
 3. **Liquidity**, checked on the bond ETF alone, before any equity series is downloaded: over 2013 to September 2026, at most 10% of trading days with a zero close-to-close return and no gap longer than ten trading days. A market that fails is dropped and recorded.
 4. **Return basis.** Equity: price index. Bond: ETF price adjusted for splits but not distributions. The distribution-adjusted bond series is a check.
+
+## 3a. Widened hold-out: euro-area markets on a euro-area bond leg
+
+A pension fund or balanced investor in a small euro-area country holds euro-area government bonds broadly, not only its own government's, so for euro-area members a euro-area government bond ETF is an economically natural bond leg.
+
+1. **Bond leg:** iShares Core € Govt Bond UCITS ETF, Xetra (EUNH.DE), listed 20 October 2009, holding investment-grade euro-area government bonds. Liquidity (bond prices only, 2013 to September 2026): 1.1% zero-return days, longest gap 3 weekdays; passes (`a10_bond_liquidity_ext.csv`).
+2. **Markets added:** the Netherlands, Belgium, Austria, Finland, Ireland and Portugal, each with its main local price index against EUNH.
+3. **France, Italy and Spain** keep their own-country bond ETF as the primary bond leg; the same markets on EUNH are a check (C19).
+4. **Japan** was screened for this revision: NEXT FUNDS Japan Bond NOMURA-BPI (2510.T), listed December 2017, had a zero close-to-close return on 18.2% of days from listing to September 2026, against the 10% limit. Japan is excluded.
+5. **Independence.** The six markets share one bond leg and a currency, and euro-area equity markets are strongly correlated, so they add less information than six independent countries. Standard errors stay clustered by date; the paper reports the euro-area-leg and own-country-leg hold-out markets separately as well as pooled (C20).
+
+The hold-out is therefore eleven markets: Switzerland, Korea, Italy, France and Spain on own-country bond legs, and the Netherlands, Belgium, Austria, Finland, Ireland and Portugal on the euro-area bond leg. The study has sixteen markets in all.
+
+**Power.** If the eleven hold-out markets carried independent information, the standard error would fall by about √(5/11) relative to five markets, taking the minimum detectable Threshold effect from 0.376 to roughly 0.25. Because the euro-area markets are correlated, the true gain is smaller, so the paper treats roughly 0.25 to 0.38 as the range and keeps the interpretation rule in Section 5.
+
+## 3b. Data requirements
+
+Every series must meet these rules; a market that fails any of them is dropped and recorded before any equity return is computed.
+
+1. **Equity index (all hold-out markets).** Daily closes of the main local price index from Yahoo, from 2 January 2013 to 30 September 2026, with no gap longer than ten weekdays and at most 1% of weekdays missing outside local holidays. Coverage is checked from dates alone, before any return is computed. Tickers, fixed now, with one named fallback where the first may return no data: Netherlands ^AEX; Belgium ^BFX; Austria ^ATX; Finland ^OMXH25, fallback ^OMXHPI; Ireland ^ISEQ; Portugal PSI20.LS, fallback ^PSI20; Switzerland ^SSMI; Korea ^KS11; Italy FTSEMIB.MI; France ^FCHI; Spain ^IBEX.
+2. **Close alignment.** Every equity and bond series is a closing price on the local or euro-area exchange. Close order (UTC): Australia, Korea, Europe, the Americas; used for the US signal lag and for D1.
+3. **Opens (C18 only).** Yahoo daily opens for each equity index; a market is left out of C18 if its open equals the previous close on more than 5% of days.
+4. **Volume (C16 only).** Daily volume of a local equity ETF tracking the main index, listed by 2013, where one exists; otherwise the market is left out of C16.
+5. **Pension assets.** OECD Pension Markets in Focus 2025, total funded pension assets as a share of GDP, end-2024; the nearest year if a market is missing, recorded.
+6. **Market size and liquidity.** World Bank World Development Indicators: market capitalisation of listed domestic companies (% of GDP) and stocks traded, turnover ratio of domestic shares (%), end-2024 or the nearest year available, recorded.
+7. **Calendars.** Each market keeps its own trading calendar; no returns are forward-filled across closures, and the month-end Calendar signal uses each market's own last trading day.
 
 ## 4. Signals, controls and windows
 
@@ -92,6 +120,8 @@ As in Amendments 4, 5 and 7: Threshold signal averaged over bands 0% to 2.5%; Ca
 - C17. Quarter-ends: Calendar × last week × 1[March, June, September, December]. Negative.
 
 **Timing of the post-2023 change**
+- C19. France, Italy and Spain on the euro-area bond leg.
+- C20. The hold-out split into euro-area-leg and own-country-leg markets, reported separately and pooled.
 - C18. The next-day equity return is split into an overnight part (close to open) and an intraday part (open to close), on the equity leg only. The H4 regression is run on each part. Crowding by traders acting ahead of rebalancers predicts that after March 2023 the Threshold effect moves towards the overnight part and away from the intraday part; a decline in mechanical rebalancing predicts both parts weaken together. Test: the difference between the two post-2023 interactions. A market is left out of C18 if its index open equals the previous close on more than 5% of days, since Yahoo opens are then not real opens.
 
 C7, C13 and C17 form one family with its own Romano–Wolf step-down (wild bootstrap by date, B = 1,999), separate from H1 to H4. The other checks are reported without adjustment and are described as such.

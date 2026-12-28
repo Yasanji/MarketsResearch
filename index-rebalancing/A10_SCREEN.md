@@ -48,3 +48,12 @@ Bond ETF closes downloaded from Yahoo, 2 January 2013 to 30 September 2026 (`a10
 | Spain | IS0P.DE | 3,489 | 0.9% | 3 | Yes |
 
 All five markets are admitted. The hold-out is Switzerland, Korea, Italy, France and Spain.
+
+## Widened hold-out (29 December 2026, about 00:05; bond prices only)
+
+| Leg | Ticker | Window | Zero-return days | Longest gap | Admitted |
+|---|---|---|---|---|---|
+| Euro-area government bonds (NL, BE, AT, FI, IE, PT) | EUNH.DE | 2013 to Sep 2026 | 1.1% | 3 weekdays | Yes |
+| Japan | 2510.T | Dec 2017 to Sep 2026 | 18.2% | 6 weekdays | No: fails the 10% rule |
+
+Source: `a10_bond_liquidity_ext.csv`. No equity series for any hold-out market has been downloaded.

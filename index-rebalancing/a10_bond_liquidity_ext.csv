@@ -1,0 +1,3 @@
+leg,ticker,window_start,first,last,obs,zero_share,longest_zero_run,longest_gap_weekdays,passes
+EA,EUNH.DE,2013-01-01,2013-01-02,2026-09-30,3489,0.010894495412844037,3,3,True
+JP,2510.T,2017-12-11,2017-12-11,2026-09-30,2161,0.1814814814814815,18,6,False
