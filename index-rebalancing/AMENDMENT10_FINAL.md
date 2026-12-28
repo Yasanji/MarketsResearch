@@ -6,7 +6,7 @@ Revised 28 December 2026 at about 23:40, still before any hold-out data: date fi
 
 Revised again at about 23:55, still before any hold-out equity data: a power statement for the hold-out (Section 5), a timing test of the post-2023 change (C18), and three descriptive analyses (Section 7a).
 
-Revised a third time at about 00:05 on 29 December, still before any hold-out equity data: the hold-out widened with six euro-area markets on a euro-area government bond leg (Section 3a), Japan screened and excluded on liquidity, and the data requirements for every series written out (Section 3b).
+Revised a third time at 23:59 on 28 December, still before any hold-out equity data: the hold-out widened with six euro-area markets on a euro-area government bond leg (Section 3a), Japan screened and excluded on liquidity, and the data requirements for every series written out (Section 3b).
 
 This document is the single statement of the design and replaces, as the single statement of the design, `AMENDMENT10.md` (PR #7), `A10_SCREEN.md` with clarification 10.1 (PR #8), `AMENDMENT10_2.md` (PR #9) and `AMENDMENT10_3.md` (PR #10). Those files stay in the repository as the dated record. Where they differ from this document, this document holds.
 
