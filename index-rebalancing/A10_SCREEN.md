@@ -1,0 +1,36 @@
+# Amendment 10: bond ETF screen
+
+## Clarification 10.1 (28 December 2026, before any price data for these markets)
+
+Rule 3.1 asked for a bond ETF "listed on the local exchange". For euro-area markets, a listing in euros on any euro-area exchange that closes at 17:30 CET (Xetra, Euronext, Borsa Italiana, BME) counts, because its close is aligned with the local equity close. Agreed with the author on 28 December 2026 after the composition screen below and before any price was downloaded. Nothing else in Amendment 10 changes.
+
+## Rule 3.1: composition and listing date
+
+Sources are issuer or exchange pages found by web search on 28 December 2026. No price data have been downloaded for any market below.
+
+| Market | Bond ETF | Index | Listed | Rule 3.1 | Note |
+|---|---|---|---|---|---|
+| Switzerland | iShares Swiss Domestic Govt Bond 7-15 (CSBGC0, SIX) | SBI Domestic Government 7-15 | Nov 2003 | Passes | Larger of the two qualifying funds (CHF 467m against CHF 419m for CSBGC7, 3-7) |
+| Korea | Kiwoom KOSEF 10Y KTB (148070, KRX) | KIS 10Y KTB | Oct 2011 | Passes | Holds KTBs directly; KODEX 10Y (152380) holds futures, so excluded |
+| Italy | iShares Italy Govt Bond (IITB, Borsa Italiana) | Bloomberg Italy Treasury | Sep 2012 | Passes | |
+| France | iShares France Govt Bond (IFRB, Euronext Amsterdam) | Bloomberg France Treasury | Jul 2012 | Passes under 10.1 | Also London, May 2012 |
+| Spain | iShares Spain Govt Bond (IS0P, Xetra) | Bloomberg Spain Treasury | Jul 2012 | Passes under 10.1 | |
+| Japan | NEXT FUNDS Japan Bond NOMURA-BPI (2510) | NOMURA-BPI Overall | Dec 2017 | Fails: listed after 2013 | Every other JGB ETF on TSE lists in 2020 or later |
+| Sweden | XACT Obligation | Handelsbanken Sweden All Bond | Feb 2016 | Fails: after 2013, and holds mortgage bonds | |
+| Hong Kong | ABF Hong Kong Bond Index Fund (2819) | iBoxx ABF Hong Kong | 2005 | Fails: holds quasi-government and supranational bonds | |
+| Singapore | ABF Singapore Bond Index Fund (A35) | iBoxx ABF Singapore | 2005 | Fails: same composition as 2819 | |
+| New Zealand | Smart S&P/NZX NZ Government Bond (NGB) | S&P/NZX NZ Government Bond | Jul 2020 | Fails: listed after 2013 | |
+| Netherlands, Austria, Belgium, Finland | iShares single-country Govt Bond ETFs | Bloomberg country Treasury | May 2012 | Fails: closed in 2017 | iShares V plc annual report 2024 |
+| Norway, Denmark, Ireland | none found | | | Fails: no candidate | |
+
+## Yahoo tickers fixed before download
+
+| Market | Bond ETF | Equity index (price) |
+|---|---|---|
+| Switzerland | CSBGC0.SW | ^SSMI |
+| Korea | 148070.KS | ^KS11 |
+| Italy | IITB.MI | FTSEMIB.MI |
+| France | IFRB.AS | ^FCHI |
+| Spain | IS0P.DE | ^IBEX |
+
+Next: rule 3.2 (zero-return days and gaps), checked on the bond ETFs alone, before any equity series is downloaded.
