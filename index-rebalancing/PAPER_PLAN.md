@@ -42,3 +42,17 @@ Add: Camanho, Hau and Rey (2022, RFS 35(11)); Da, Larrain, Sialm and Tessada (20
 1. Amendment 4 data checks (yields and timing test, bond returns only).
 2. Rebuild every market on one basis; run the pooled and change-after-2023 tests once.
 3. Write the letter around whatever the panel shows.
+
+# Merged paper: framing rule (28 December 2026, before any hold-out data)
+
+The merged paper is a ten-market study: five discovery markets and five hold-out markets (`AMENDMENT10_FINAL.md`). The claims, in this order:
+
+1. **State-dependent price pressure (lead claim).** Mechanical 60/40 drift is not a steady, growing anomaly: it bites mainly in volatile periods (2008, 2020 to 2022) and fades in calm periods and after March 2023. Tested by H3 and H4.
+2. **Common and local pressure.** The month-end Calendar effect behaves as a global, US-led flow; local pressure sits in Threshold drift, much of which is shared across markets. Tested by D1 and D2, with C4 as a spillover check.
+3. **Replication and failure modes.** Sensitivity to the bond-return basis, close alignment and omitted terms (item 5 above), with the public registration trail.
+
+Pension depth (H5) is a secondary mechanism check; Germany's sign is reported as a caveat, not explained.
+
+If H3 is not supported in the hold-out, the paper leads with the ten-market replication and the decomposition, and says that state dependence did not hold out of sample.
+
+Literature to add beyond the proposal: Gabaix and Koijen (inelastic markets), Brunnermeier and Pedersen (2009), Nagel (2012). All references checked before submission. Sequencing: SSRN first; journal (JIFMIM or RQFA, fees checked on the portal) after Rates Set by Rule (JFS-D-26-03444) has cleared intake at the Journal of Financial Stability.

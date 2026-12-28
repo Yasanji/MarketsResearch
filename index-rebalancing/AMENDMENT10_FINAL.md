@@ -2,6 +2,8 @@
 
 Written 28 December 2026, before any price data for the hold-out markets have been downloaded. Yasanji Ratnaike.
 
+Revised 28 December 2026 at about 23:40, still before any hold-out data: date fixed effects moved to the headline tables (D2), and a turnover control added to H5. These follow a referee-style review by Gemini; nothing else changed.
+
 This document is the single statement of the design and replaces, as the single statement of the design, `AMENDMENT10.md` (PR #7), `A10_SCREEN.md` with clarification 10.1 (PR #8), `AMENDMENT10_2.md` (PR #9) and `AMENDMENT10_3.md` (PR #10). Those files stay in the repository as the dated record. Where they differ from this document, this document holds.
 
 ## 1. Design in brief
@@ -46,13 +48,15 @@ As in Amendments 4, 5 and 7: Threshold signal averaged over bands 0% to 2.5%; Ca
 - **H2.** Calendar × last week coefficient, main window. Negative.
 - **H3.** Full window, Threshold × z(log RV), where RV is local realised volatility over the previous 22 trading days, standardised by its expanding mean and standard deviation (at least 252 days). Negative.
 - **H4.** Full window, every coefficient interacted with an indicator for dates from 20 March 2023; test on the Threshold interaction. Positive.
-- **H5.** Main window, H1 regression with Threshold × log(pension assets / GDP) added, the log demeaned across the markets in the regression, and Threshold × log(stock market capitalisation / GDP) alongside as a control for market size (OECD Pension Markets in Focus 2025 and World Bank, end-2024; nearest year if missing). Negative. Run on the hold-out (primary) and on all ten markets (secondary). Reported as consistent or inconsistent with the mechanism, not as proof of it. The regression of each market's Threshold coefficient on log(pension assets / GDP) across markets is shown as an illustrative figure only, with a permutation p-value.
+- **H5.** Main window, H1 regression with Threshold × log(pension assets / GDP) added, the log demeaned across the markets in the regression, with Threshold × log(stock market capitalisation / GDP) and Threshold × log(stock turnover ratio) alongside as controls for market size and liquidity (OECD Pension Markets in Focus 2025; World Bank stock market capitalisation and turnover ratio of domestic shares, end-2024 or the nearest year available). Negative. Run on the hold-out (primary) and on all ten markets (secondary). Reported as consistent or inconsistent with the mechanism, not as proof of it. The regression of each market's Threshold coefficient on log(pension assets / GDP) across markets is shown as an illustrative figure only, with a permutation p-value.
 
 **Multiple testing.** Romano–Wolf step-down over H1 to H4 from a joint wild bootstrap by date (Rademacher, B = 1,999, seed 20261228); Holm over H1 to H5 alongside. Supported if the adjusted p-value is below 0.05 and the sign matches.
 
-## 6. Decomposition, reported first (hold-out and all ten markets)
+## 6. Headline tables, reported first (hold-out and all ten markets)
 
 **D1.** Each market's Threshold signal is split into a common part and a local part. The common part is the mean of all ten markets' Threshold signals as known at that market's close: a market that closes at or before it enters with that day's value, one that closes later with its previous value (close order in UTC: Australia, Korea, Europe, the Americas). The local part is the market's deviation from that mean. Both enter the H1 regression with common coefficients, with and without the global-move control of check C4. The paper reports this table before the single-market results, because it shows how much of the effect is common across markets and whether the local part adds anything. Predictions: both coefficients negative. Not part of the Romano–Wolf family.
+
+**D2.** Date fixed effects on the H1 and H2 regressions, on dates with at least two markets, reported beside D1. Markets close at different times, so a calendar date is not a common moment; the paper says so and reads D1 as the timing-correct version.
 
 ## 7. Checks (labelled as such in the paper; run on the hold-out and on all ten markets)
 
@@ -63,7 +67,7 @@ As in Amendments 4, 5 and 7: Threshold signal averaged over bands 0% to 2.5%; Ca
 
 **Common against local pressure**
 - C4. Global-move control: the US equity-minus-bond return on the date of the local next-day return and on the local signal day, each with a market-specific coefficient. Known only after the local close, so the test is about inference, not forecasting. It is a robustness check, not the test of a local channel: if US prices carry rebalancing pressure themselves, it removes some genuine effect. The paper treats the Calendar effect as a global, US-led month-end flow, because on the discovery sample it vanishes under this control.
-- C5. Date fixed effects on the H1 and H2 regressions, on dates with at least two markets, with the caveat that closing times differ.
+- C5. Moved to Section 6 as D2.
 - C6. A global Threshold signal (the mean of the other markets' signals) beside the local one and the lagged US signals.
 - C7. Agreement: Threshold × 1[local and lagged US Threshold share a sign]. Negative.
 
