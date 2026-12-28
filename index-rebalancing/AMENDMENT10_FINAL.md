@@ -4,6 +4,8 @@ Written 28 December 2026, before any price data for the hold-out markets have be
 
 Revised 28 December 2026 at about 23:40, still before any hold-out data: date fixed effects moved to the headline tables (D2), and a turnover control added to H5. These follow a referee-style review by Gemini; nothing else changed.
 
+Revised again at about 23:55, still before any hold-out equity data: a power statement for the hold-out (Section 5), a timing test of the post-2023 change (C18), and three descriptive analyses (Section 7a).
+
 This document is the single statement of the design and replaces, as the single statement of the design, `AMENDMENT10.md` (PR #7), `A10_SCREEN.md` with clarification 10.1 (PR #8), `AMENDMENT10_2.md` (PR #9) and `AMENDMENT10_3.md` (PR #10). Those files stay in the repository as the dated record. Where they differ from this document, this document holds.
 
 ## 1. Design in brief
@@ -52,6 +54,8 @@ As in Amendments 4, 5 and 7: Threshold signal averaged over bands 0% to 2.5%; Ca
 
 **Multiple testing.** Romano–Wolf step-down over H1 to H4 from a joint wild bootstrap by date (Rademacher, B = 1,999, seed 20261228); Holm over H1 to H5 alongside. Supported if the adjusted p-value is below 0.05 and the sign matches.
 
+**Power of the hold-out (computed before any hold-out data).** Using the five discovery markets over the hold-out's main window (January 2014 to March 2023, 11,571 market-days) as a proxy, the standard error of the pooled Threshold coefficient is 0.134 and of Calendar × last week 0.105 (`a10_mde.csv`). The minimum effect detectable with 80% power is 0.376 for Threshold and 0.293 for Calendar at 5% two-sided, and 0.448 and 0.350 with a Bonferroni adjustment over four tests. The discovery estimates (−0.265 and −0.162) are below these, so the hold-out alone has roughly even odds of detecting an effect of the discovery size. A hold-out null on H1 or H2 will therefore be reported as "no effect larger than about the minimum detectable effect", with its confidence interval, and not as evidence that the effect is absent. The pooled ten-market test carries the inference on size.
+
 ## 6. Headline tables, reported first (hold-out and all ten markets)
 
 **D1.** Each market's Threshold signal is split into a common part and a local part. The common part is the mean of all ten markets' Threshold signals as known at that market's close: a market that closes at or before it enters with that day's value, one that closes later with its previous value (close order in UTC: Australia, Korea, Europe, the Americas). The local part is the market's deviation from that mean. Both enter the H1 regression with common coefficients, with and without the global-move control of check C4. The paper reports this table before the single-market results, because it shows how much of the effect is common across markets and whether the local part adds anything. Predictions: both coefficients negative. Not part of the Romano–Wolf family.
@@ -87,9 +91,18 @@ As in Amendments 4, 5 and 7: Threshold signal averaged over bands 0% to 2.5%; Ca
 - C16. Calendar × last week split into positive and negative deviations; and a control for last-week equity ETF volume relative to its trailing 252-day mean, where a volume history from 2013 exists.
 - C17. Quarter-ends: Calendar × last week × 1[March, June, September, December]. Negative.
 
+**Timing of the post-2023 change**
+- C18. The next-day equity return is split into an overnight part (close to open) and an intraday part (open to close), on the equity leg only. The H4 regression is run on each part. Crowding by traders acting ahead of rebalancers predicts that after March 2023 the Threshold effect moves towards the overnight part and away from the intraday part; a decline in mechanical rebalancing predicts both parts weaken together. Test: the difference between the two post-2023 interactions. A market is left out of C18 if its index open equals the previous close on more than 5% of days, since Yahoo opens are then not real opens.
+
 C7, C13 and C17 form one family with its own Romano–Wolf step-down (wild bootstrap by date, B = 1,999), separate from H1 to H4. The other checks are reported without adjustment and are described as such.
 
 **Exploratory, discovery sample only.** Amendment 9 tests E1 to E6, labelled exploratory because a rough version was seen on 15 October 2026.
+
+## 7a. Descriptive analyses (in the paper, not tests)
+
+- **Implied price impact.** For each market, the Threshold coefficient divided by the share of the equity market traded by mechanical rebalancers for a unit of drift, proxied by pension assets in equities as a share of market capitalisation (OECD, World Bank). Read in the framework of Gabaix and Koijen's inelastic markets hypothesis, as a rough measure of how much a flow of 1% of market capitalisation moves prices, with the proxy's limits stated.
+- **Cost to rebalancers.** The annual return a 60/40 investor in each market forgoes by trading at the close on which the signal is observed rather than a day later, from the estimated coefficients and each market's realised drift, before and after March 2023.
+- **Legs.** The H1 regression with the next-day equity return and the next-day bond return as separate dependent variables, shown as a main-text table.
 
 ## 8. What had been seen when this was written (disclosure)
 
