@@ -1,0 +1,5 @@
+signal,criterion,se,mde_80pct_power,discovery_full_sample_coef,n
+thr,"single test, 5% two-sided",0.13401911149298215,0.3754659617033726,-0.265,11571
+thr,"Bonferroni over 4, 5% two-sided",0.13401911149298215,0.44753359838897344,-0.265,11571
+calw4,"single test, 5% two-sided",0.10473341998563629,0.29341960127417593,-0.162,11571
+calw4,"Bonferroni over 4, 5% two-sided",0.10473341998563629,0.34973910657667545,-0.162,11571
