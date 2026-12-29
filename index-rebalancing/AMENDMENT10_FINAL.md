@@ -8,13 +8,15 @@ Revised again at about 23:55, still before any hold-out equity data: a power sta
 
 Revised a third time at 23:59 on 28 December, still before any hold-out equity data: the hold-out widened with six euro-area markets on a euro-area government bond leg (Section 3a), Japan screened and excluded on liquidity, and the data requirements for every series written out (Section 3b).
 
+Revised a fourth time on 29 December 2026 after a second review, still before any hold-out equity data: the primary tests are run on the five own-country hold-out markets, with the six euro-area-leg markets as a correlated bloc check; the H1 window and the H5 inference are stated exactly; and the discovery start dates are given per market.
+
 This document is the single statement of the design and replaces, as the single statement of the design, `AMENDMENT10.md` (PR #7), `A10_SCREEN.md` with clarification 10.1 (PR #8), `AMENDMENT10_2.md` (PR #9) and `AMENDMENT10_3.md` (PR #10). Those files stay in the repository as the dated record. Where they differ from this document, this document holds.
 
 ## 1. Design in brief
 
 The study has ten markets in two samples.
 
-- **Discovery sample (seen):** the US, UK, Germany, Canada and Australia, 1999 to 2026. Every result on these markets under Amendments 1 to 8, and every check in Section 7, has been seen. They are reported as discovery and replication, not as confirmation.
+- **Discovery sample (seen):** the US, UK, Germany, Canada and Australia. Main-window start dates (first date with all controls): US, UK and Australia 4 January 1999; Canada 4 January 2002; Germany 7 March 2014, because the DAX price index starts in 2013. All end on 17 March 2023 (main window) and 30 September 2026 (full window) (`a10_discovery_dates.csv`). Germany, like the hold-out, has no 2008. Every result on these markets under Amendments 1 to 8, and every check in Section 7, has been seen. They are reported as discovery and replication, not as confirmation.
 - **Hold-out sample (unseen):** Switzerland, Korea, Italy, France and Spain (Section 3) and the Netherlands, Belgium, Austria, Finland, Ireland and Portugal (Section 3a), from 2014 to 2026. No price data for these markets had been downloaded when this document was committed. The confirmatory tests in Section 5 are run on the hold-out once.
 
 - **Pooled ten-market test (secondary):** H1 to H4 on all ten markets together, as a summary, with the same inference. The discovery results are shown on both bond-return bases (with and without carry).
@@ -52,9 +54,9 @@ A pension fund or balanced investor in a small euro-area country holds euro-area
 4. **Japan** was screened for this revision: NEXT FUNDS Japan Bond NOMURA-BPI (2510.T), listed December 2017, had a zero close-to-close return on 18.2% of days from listing to September 2026, against the 10% limit. Japan is excluded.
 5. **Independence.** The six markets share one bond leg and a currency, and euro-area equity markets are strongly correlated, so they add less information than six independent countries. Standard errors stay clustered by date; the paper reports the euro-area-leg and own-country-leg hold-out markets separately as well as pooled (C20).
 
-The hold-out is therefore eleven markets: Switzerland, Korea, Italy, France and Spain on own-country bond legs, and the Netherlands, Belgium, Austria, Finland, Ireland and Portugal on the euro-area bond leg. The study has sixteen markets in all.
+The hold-out therefore has five own-country markets (Switzerland, Korea, Italy, France, Spain), which carry the primary tests, and six euro-area-leg markets (the Netherlands, Belgium, Austria, Finland, Ireland, Portugal), which form a correlated bloc check. The study has sixteen markets in all.
 
-**Power.** If the eleven hold-out markets carried independent information, the standard error would fall by about √(5/11) relative to five markets, taking the minimum detectable Threshold effect from 0.376 to roughly 0.25. Because the euro-area markets are correlated, the true gain is smaller, so the paper treats roughly 0.25 to 0.38 as the range and keeps the interpretation rule in Section 5.
+**Power.** The primary tests use the five own-country markets, whose minimum detectable effects are given in Section 5. Pooling all eleven could take the minimum detectable Threshold effect towards roughly 0.25 if the euro-area markets carried independent information; because they are correlated, the gain is smaller, and the eleven-market estimate is reported as a check (C20), not as the confirmatory test.
 
 ## 3b. Data requirements
 
@@ -74,13 +76,15 @@ As in Amendments 4, 5 and 7: Threshold signal averaged over bands 0% to 2.5%; Ca
 
 ## 5. Confirmatory tests (hold-out, run once)
 
-- **H1.** Threshold coefficient, main window. Negative.
+The primary tests H1 to H5 are run on the **five own-country hold-out markets** (Switzerland, Korea, Italy, France and Spain), which are the independent hold-out. The six euro-area-leg markets share a bond leg and a currency, so they enter as a correlated bloc: alone, and pooled with the five (C20). The power statement below applies to the five.
+
+- **H1.** Threshold coefficient, main window, which for the hold-out runs from the first date with a year of data (no earlier than 1 January 2014) to 17 March 2023 and does not overlap the post-break period of H4. Negative.
 - **H2.** Calendar × last week coefficient, main window. Negative.
 - **H3.** Full window, Threshold × z(log RV), where RV is local realised volatility over the previous 22 trading days, standardised by its expanding mean and standard deviation (at least 252 days). Negative.
 - **H4.** Full window, every coefficient interacted with an indicator for dates from 20 March 2023; test on the Threshold interaction. Positive.
 - **H5.** Main window, H1 regression with Threshold × log(pension assets / GDP) added, the log demeaned across the markets in the regression, with Threshold × log(stock market capitalisation / GDP) and Threshold × log(stock turnover ratio) alongside as controls for market size and liquidity (OECD Pension Markets in Focus 2025; World Bank stock market capitalisation and turnover ratio of domestic shares, end-2024 or the nearest year available). Negative. Run on the hold-out (primary) and on all ten markets (secondary). Reported as consistent or inconsistent with the mechanism, not as proof of it. The regression of each market's Threshold coefficient on log(pension assets / GDP) across markets is shown as an illustrative figure only, with a permutation p-value.
 
-**Multiple testing.** Romano–Wolf step-down over H1 to H4 from a joint wild bootstrap by date (Rademacher, B = 1,999, seed 20261228); Holm over H1 to H5 alongside. Supported if the adjusted p-value is below 0.05 and the sign matches.
+**Multiple testing.** Romano–Wolf step-down over H1 to H4 from a joint wild bootstrap by date (Rademacher, B = 1,999, seed 20261228); Holm over H1 to H5 alongside. In every pooled test, H5 included, standard errors are clustered by date, and the wild bootstrap draws one weight per date shared by all markets, so correlation across markets on the same day, within the euro area or otherwise, is kept in the inference. Supported if the adjusted p-value is below 0.05 and the sign matches.
 
 **Power of the hold-out (computed before any hold-out data).** Using the five discovery markets over the hold-out's main window (January 2014 to March 2023, 11,571 market-days) as a proxy, the standard error of the pooled Threshold coefficient is 0.134 and of Calendar × last week 0.105 (`a10_mde.csv`). The minimum effect detectable with 80% power is 0.376 for Threshold and 0.293 for Calendar at 5% two-sided, and 0.448 and 0.350 with a Bonferroni adjustment over four tests. The discovery estimates (−0.265 and −0.162) are below these, so the hold-out alone has roughly even odds of detecting an effect of the discovery size. A hold-out null on H1 or H2 will therefore be reported as "no effect larger than about the minimum detectable effect", with its confidence interval, and not as evidence that the effect is absent. The pooled ten-market test carries the inference on size.
 
@@ -121,7 +125,7 @@ As in Amendments 4, 5 and 7: Threshold signal averaged over bands 0% to 2.5%; Ca
 
 **Timing of the post-2023 change**
 - C19. France, Italy and Spain on the euro-area bond leg.
-- C20. The hold-out split into euro-area-leg and own-country-leg markets, reported separately and pooled.
+- C20. The six euro-area-leg markets as a bloc, alone and pooled with the five own-country markets, including the comparison of France, Italy and Spain on their own bond ETFs and on the euro-area leg (C19).
 - C18. The next-day equity return is split into an overnight part (close to open) and an intraday part (open to close), on the equity leg only. The H4 regression is run on each part. Crowding by traders acting ahead of rebalancers predicts that after March 2023 the Threshold effect moves towards the overnight part and away from the intraday part; a decline in mechanical rebalancing predicts both parts weaken together. Test: the difference between the two post-2023 interactions. A market is left out of C18 if its index open equals the previous close on more than 5% of days, since Yahoo opens are then not real opens.
 
 C7, C13 and C17 form one family with its own Romano–Wolf step-down (wild bootstrap by date, B = 1,999), separate from H1 to H4. The other checks are reported without adjustment and are described as such.
