@@ -199,6 +199,32 @@ State dependence needs one qualification. With realised volatility measured in l
 
 The diagnostic that splits next-day returns into overnight and intraday parts has nothing to separate, since there is no hold-out effect to decline. The same-day US signal check does not apply, since no hold-out market closes after New York, and the volume control was not run because no equity ETF volume series was fixed in advance.
 
+\section{Registered descriptive analyses}\label{sec:desc}
+
+Amendment 10 also registered three descriptive analyses and a measure of tradability, all computed after the hold-out run. They carry no confirmatory weight.
+
+Table~\ref{tab:legs} runs H1 with the next-day equity return and the next-day bond return as separate dependent variables. In the discovery markets most of the effect sits in the equity leg ($-0.198$, $t=-2.69$), and bonds rise after an equity overweight ($+0.063$, $t=3.16$), as trading that sells equities and buys bonds would imply. In the primary hold-out the bond leg moves by a similar amount ($+0.051$, $t=2.07$), but the equity leg does not fall, so the equity-minus-bond coefficient is close to zero. In the euro bloc neither leg moves. The bond-leg coefficient is about the same in both samples, so the difference between them lies in the equity market.
+
+\begin{table}[t]\centering\small
+\caption{Threshold coefficient by leg, main window (registered, descriptive)}\label{tab:legs}
+\begin{tabular}{lrrr}
+\toprule
+Dependent variable, next day & Discovery five & Primary hold-out & Euro bloc \\
+\midrule
+Equity return & $-0.198$ $(-2.69)$ & $+0.071$ $(0.63)$ & $+0.053$ $(0.44)$ \\
+Bond return & $+0.063$ $(3.16)$ & $+0.051$ $(2.07)$ & $+0.001$ $(0.03)$ \\
+Equity minus bond & $-0.261$ $(-3.36)$ & $+0.021$ $(0.19)$ & $+0.052$ $(0.44)$ \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.85\textwidth}\footnotesize\smallskip
+Notes: base equation with the dependent variable replaced; $t$-statistics in brackets from standard errors clustered by date.
+\end{minipage}
+\end{table}
+
+The cost to rebalancers translates the coefficients into returns. A 60/40 investor that rebalances daily at the close trades away each day's drift; the next-day equity-minus-bond return predicted by the Threshold signal is what that investor would lose by trading a day late. At the pooled coefficients, the figure is 5.4 to 7.9 basis points of portfolio return a year in the discovery markets up to March 2023. After March 2023 the pooled discovery coefficient is $+0.137$, and the figure turns to $-1.0$ to $-2.3$ basis points. In the primary hold-out it is between $-0.6$ and $+2.3$ basis points in both periods, and in the euro bloc between $-0.9$ and $-1.5$. Appendix Table~\ref{tab:cost} gives each market.
+
+Tradability is measured by the \citet{abdi2017} spread estimate from daily close, high and low prices. Averaged over each market's years, it is 14 to 30 basis points for the equity indices and 8 to 11 basis points for the government bond ETFs, the Swiss bond ETF apart at 31. The discovery bond legs are yields, which have no traded spread. Appendix Table~\ref{tab:spreads} gives the averages and ranges, and the yearly figures are in the repository. The implied price impact, registered for the appendix only, is in Appendix Table~\ref{tab:impact}.
+
 \section{Why does the effect not travel?}\label{sec:why}
 
 Everything in this section was done after the hold-out results were known. It describes the pattern and narrows the candidate explanations; it does not test them.
@@ -395,6 +421,8 @@ Excluded & Hong Kong (bond fund history on Yahoo only from 2024); Norway, Denmar
 
 For Japan, Singapore, Sweden and New Zealand together, H1 is $-0.179$ ($t=-1.52$) and the D1 local part $-0.251$ ($t=-2.22$). Singapore's bond fund shows repeated daily moves of 5\% to 9\% in 2010 to 2015 that look like faulty prices, and New Zealand's sample is under two years, so I do not draw conclusions from this block.
 
+The registered pooled summary over all twenty markets with data, the discovery five included, is the least clean estimate and is descriptive only. It gives H1 $-0.116$ ($t=-1.43$), H2 $-0.076$ ($t=-1.41$), H3 $-0.099$ ($t=-2.52$, Romano--Wolf $p=0.051$), H4 $+0.164$ ($t=1.38$) and H5 $-0.108$ (bootstrap $p=0.044$, Holm $p=0.176$). In the common and local decomposition, the local part is $-0.163$ ($t=-2.39$) and the common part $-0.035$ ($t=-0.28$). The discovery markets, which carry the effect, have the longest windows and so weigh heavily in both.
+
 \section{Market characteristics and Threshold coefficients}\label{app:meta}
 
 \begin{table}[h]\centering\small
@@ -417,6 +445,83 @@ Abdi--Ranaldo spread (bp) & 20.9 & 20.2 & $+0.018$ & 0.79 \\
 \end{tabular}
 \begin{minipage}{0.9\textwidth}\footnotesize\smallskip
 Notes: fourteen markets: the five discovery markets, the five primary hold-out markets and the four euro-bloc markets (hold-out column). Each row is a separate weighted regression of the single-market Threshold coefficient on one characteristic, with weights equal to the inverse squared standard error; the slope is per standard deviation of the characteristic across markets. Permutation $p$ from 9,999 reshuffles of the characteristic. Return-based characteristics are measured over each market's main window; pension assets, market capitalisation and turnover are as in Section~\ref{sec:design}. High-volatility days have standardised log realised volatility above one. Every row is post hoc and confounded with the discovery and hold-out split.
+\end{minipage}
+\end{table}
+
+\section{Registered descriptive tables}\label{app:desc}
+
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Cost to a daily 60/40 rebalancer of trading a day late, basis points of portfolio return a year}\label{tab:cost}
+\begin{tabular}{lrrlrr}
+\toprule
+Market & To March 2023 & From March 2023 & Market & To March 2023 & From March 2023 \\
+\midrule
+United States & 7.9 & $-2.3$ & Korea & $-0.3$ & 2.3 \\
+United Kingdom & 6.6 & $-1.0$ & Italy & $-0.6$ & 0.5 \\
+Germany & 6.8 & $-1.9$ & France & $-0.5$ & 0.4 \\
+Canada & 5.9 & $-1.5$ & Spain & $-0.5$ & 0.4 \\
+Australia & 5.4 & $-1.1$ & Netherlands & $-1.0$ & $-0.9$ \\
+Switzerland & $-0.4$ & 0.4 & Belgium & $-1.1$ & $-1.0$ \\
+ & & & Ireland & $-1.3$ & $-1.5$ \\
+ & & & Portugal & $-1.2$ & $-1.0$ \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\textwidth}\footnotesize\smallskip
+Notes: $-b\,D_t\,\mathrm{Thr}_t$ averaged over days and multiplied by 252, where $D_t$ is the one-day drift of a 60/40 portfolio rebalanced daily and $b$ the pooled Threshold coefficient of the group (discovery five, primary hold-out, euro bloc) before 17 March 2023 or from 20 March 2023, from the H4 regression over the full window. A positive figure is a loss from trading a day late.
+\end{minipage}
+\end{table}
+
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Abdi--Ranaldo spread estimates, basis points}\label{tab:spreads}
+\begin{tabular}{lrrrlrrr}
+\toprule
+Equity index & Mean & Lowest year & Highest year & Bond ETF & Mean & Lowest year & Highest year \\
+\midrule
+United States & 27.0 & 7.2 & 65.9 & Switzerland & 30.7 & 15.0 & 71.7 \\
+United Kingdom & 19.2 & 0.0 & 54.1 & Korea & 10.3 & 2.2 & 21.5 \\
+Germany & 19.5 & 10.0 & 29.9 & Italy & 11.2 & 2.5 & 18.4 \\
+Canada & 16.9 & 1.7 & 53.0 & France & 7.9 & 4.4 & 11.4 \\
+Australia & 19.9 & 3.0 & 50.9 & Spain & 7.6 & 1.8 & 14.1 \\
+Switzerland & 16.1 & 6.8 & 29.4 & Euro-area (EUNH) & 8.9 & 3.9 & 19.2 \\
+Korea & 30.0 & 9.6 & 102.3 & & & & \\
+Italy & 29.5 & 21.0 & 49.9 & & & & \\
+France & 20.1 & 8.3 & 30.5 & & & & \\
+Spain & 19.0 & 7.3 & 34.9 & & & & \\
+Netherlands & 15.4 & 2.6 & 30.3 & & & & \\
+Belgium & 16.9 & 6.3 & 28.4 & & & & \\
+Ireland & 21.7 & 10.0 & 32.3 & & & & \\
+Portugal & 14.5 & 0.0 & 25.5 & & & & \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\textwidth}\footnotesize\smallskip
+Notes: monthly estimates from daily close, high and low prices, negative monthly values set to zero, averaged by year over each market's full window; mean of the yearly values. A zero is a year in which every monthly value was negative. The euro-area ETF figures are over the Netherlands' window.
+\end{minipage}
+\end{table}
+
+\begin{table}[h]\centering\small
+\caption{Implied price impact (registered for the appendix, descriptive)}\label{tab:impact}
+\begin{tabular}{lrrr}
+\toprule
+Market & Threshold coefficient & Pension assets / market cap. & Ratio \\
+\midrule
+United States & $-0.348$ & 0.72 & $-0.48$ \\
+Canada & $-0.368$ & 1.06 & $-0.35$ \\
+United Kingdom & $-0.258$ & 0.81 & $-0.32$ \\
+Korea & $-0.118$ & 0.38 & $-0.31$ \\
+Switzerland & $-0.173$ & 0.82 & $-0.21$ \\
+Australia & $-0.270$ & 1.37 & $-0.20$ \\
+Netherlands & $-0.039$ & 1.16 & $-0.03$ \\
+Ireland & $+0.029$ & 0.94 & $+0.03$ \\
+Belgium & $+0.096$ & 0.51 & $+0.19$ \\
+France & $+0.036$ & 0.15 & $+0.24$ \\
+Portugal & $+0.127$ & 0.50 & $+0.25$ \\
+Spain & $+0.081$ & 0.25 & $+0.33$ \\
+Italy & $+0.272$ & 0.43 & $+0.63$ \\
+Germany & $+0.127$ & 0.15 & $+0.86$ \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.9\textwidth}\footnotesize\smallskip
+Notes: single-market Threshold coefficient over the main window divided by pension assets relative to market capitalisation (end-2024 or nearest year). The registered denominator is pension assets held in equities; the equity allocation was not available in harmonised form, so total pension assets are used, which understates the ratio's size where pension funds hold less than all their assets in equities. Rebalancing quantities are not observed, so the ratio is not an estimate of demand elasticity.
 \end{minipage}
 \end{table}
 

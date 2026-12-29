@@ -217,3 +217,16 @@ Euro-area bloc (C20): H1 +0.052, H2 −0.062, H3 −0.047, H4 +0.040, none signi
 - Bond leg and calendar (`a10x_audit2.csv`): own-country against euro-area bond ETF signal correlation 0.95 (FR, IT, ES), bond-return correlation 0.88, 0.72, 0.85; UK gilt ETF against yields 0.94. Equity days without a bond price 3 to 39 per market. Italy leave-one-quarter-out +0.21 to +0.31 (37 quarters); without the widest-spread 5% of days +0.17 (t 1.49). New Zealand −0.67 to −0.94; −0.55 (t −2.07).
 - Hold-out minus discovery differences: `a10_holdout_vs_discovery.csv`.
 - Paper draft of 29 December 2026: `paper/`.
+
+## Registered descriptive analyses (Amendment 10, Section 7a and rule 3b.9), run 29 December 2026 after the hold-out (`a10_descriptive.py`)
+
+- Legs (`a10_legs.csv`), H1 main window: discovery five equity −0.198 (t −2.69), bond +0.063 (t 3.16); primary hold-out equity +0.071 (t 0.63), bond +0.051 (t 2.07); euro bloc equity +0.053, bond +0.001.
+- Cost to a daily 60/40 rebalancer of trading a day late (`a10_cost.csv`), pooled group coefficients from the H4 regression: discovery 5.4 to 7.9 bp a year to March 2023, −1.0 to −2.3 bp after; primary hold-out −0.6 to +2.3 bp; euro bloc −0.9 to −1.5 bp.
+- Implied price impact (`a10_price_impact.csv`, appendix only): single-market Threshold coefficient over pension assets / market capitalisation, US −0.48 to Germany +0.86. Deviation: the registered denominator is pension assets held in equities; the equity allocation was not available in harmonised form, so total pension assets are used (disclosed in the paper).
+- Abdi-Ranaldo spreads (`a10_spreads_by_year.csv`, `a10_spreads_summary.csv`): equity indices 14 to 30 bp on average; bond ETFs 8 to 11 bp, Swiss bond ETF 31 bp. Discovery bond legs are yields with no traded spread.
+
+## Appendix twenty-market pool (descriptive, `a10_run_pool.py`)
+
+- `a10_holdout_pool_primary.csv`: H1 −0.116 (t −1.43), H2 −0.076 (t −1.41), H3 −0.099 (t −2.52, Romano-Wolf 0.051), H4 +0.164 (t 1.38), H5 −0.108 (bootstrap p 0.044, Holm 0.176).
+- `a10_holdout_pool_decomposition.csv`: D1 local −0.163 (t −2.39), common −0.035 (t −0.28); D1b local −0.179 (t −2.49).
+- Paper updated: `paper/` (16 pages).
