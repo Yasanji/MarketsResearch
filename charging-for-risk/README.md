@@ -22,6 +22,8 @@ Charging rules compared, Section 7 (run from `simulation/`, about four minutes):
 ```
 python regime_simulation.py            # Table 4; writes regime_comparison.csv
 python regime_simulation.py --eta 0    # check with no fire sales; writes regime_comparison_no_firesale.csv
+python order_check.py --order reverse --out order_check_reverse.csv   # revision order reversed
+python order_check.py --order random1 --out order_check_random1.csv   # a new random order each round (also random2)
 ```
 
 Calibration, Appendix B (run from `calibration/`):
