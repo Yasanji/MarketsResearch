@@ -10,14 +10,16 @@ Revised a third time at 23:59 on 28 December, still before any hold-out equity d
 
 Revised a fourth time on 29 December 2026 after a second review, still before any hold-out equity data: the primary tests are run on the five own-country hold-out markets, with the six euro-area-leg markets as a correlated bloc check; the H1 window and the H5 inference are stated exactly; and the discovery start dates are given per market.
 
+Revised a fifth time on 29 December 2026, still before any hold-out equity data: each hold-out market starts as early as its bond leg allows; every market's full window ends on 30 November 2026; and every market with usable data is kept, those outside the data rules in a separate, labelled block (Section 3c).
+
 This document is the single statement of the design and replaces, as the single statement of the design, `AMENDMENT10.md` (PR #7), `A10_SCREEN.md` with clarification 10.1 (PR #8), `AMENDMENT10_2.md` (PR #9) and `AMENDMENT10_3.md` (PR #10). Those files stay in the repository as the dated record. Where they differ from this document, this document holds.
 
 ## 1. Design in brief
 
 The study has ten markets in two samples.
 
-- **Discovery sample (seen):** the US, UK, Germany, Canada and Australia. Main-window start dates (first date with all controls): US, UK and Australia 4 January 1999; Canada 4 January 2002; Germany 7 March 2014, because the DAX price index starts in 2013. All end on 17 March 2023 (main window) and 30 September 2026 (full window) (`a10_discovery_dates.csv`). Germany, like the hold-out, has no 2008. Every result on these markets under Amendments 1 to 8, and every check in Section 7, has been seen. They are reported as discovery and replication, not as confirmation.
-- **Hold-out sample (unseen):** Switzerland, Korea, Italy, France and Spain (Section 3) and the Netherlands, Belgium, Austria, Finland, Ireland and Portugal (Section 3a), from 2014 to 2026. No price data for these markets had been downloaded when this document was committed. The confirmatory tests in Section 5 are run on the hold-out once.
+- **Discovery sample (seen):** the US, UK, Germany, Canada and Australia. Main-window start dates (first date with all controls): US, UK and Australia 4 January 1999; Canada 4 January 2002; Germany 7 March 2014, because the DAX price index starts in 2013. All end on 17 March 2023 (main window) and 30 November 2026 (full window) (`a10_discovery_dates.csv`). Germany, like the hold-out, has no 2008. Every result on these markets under Amendments 1 to 8, and every check in Section 7, has been seen. They are reported as discovery and replication, not as confirmation.
+- **Hold-out sample (unseen):** Switzerland, Korea, Italy, France and Spain (Section 3) and the Netherlands, Belgium, Austria, Finland, Ireland and Portugal (Section 3a), each from one year after the first Yahoo close of its bond leg (Section 3c) to 30 November 2026. No price data for these markets had been downloaded when this document was committed. The confirmatory tests in Section 5 are run on the hold-out once.
 
 - **Pooled ten-market test (secondary):** H1 to H4 on all ten markets together, as a summary, with the same inference. The discovery results are shown on both bond-return bases (with and without carry).
 
@@ -58,11 +60,43 @@ The hold-out therefore has five own-country markets (Switzerland, Korea, Italy, 
 
 **Power.** The primary tests use the five own-country markets, whose minimum detectable effects are given in Section 5. Pooling all eleven could take the minimum detectable Threshold effect towards roughly 0.25 if the euro-area markets carried independent information; because they are correlated, the gain is smaller, and the eleven-market estimate is reported as a check (C20), not as the confirmatory test.
 
+## 3c. Start dates and the extended block
+
+**Start dates.** Each market starts one year after the first Yahoo close of its bond leg, so that the momentum control has a year of history (`a10_bond_liquidity_full.csv`, bond prices only):
+
+| Market | Bond leg | First bond close | Start date |
+|---|---|---|---|
+| Switzerland | CSBGC0.SW | 3 Jan 2008 | 5 Jan 2009 |
+| Korea | 148070.KS | 20 Oct 2011 | 22 Oct 2012 |
+| Spain | IS0P.DE | 8 May 2012 | 8 May 2013 |
+| France | IFRB.AS | 13 Aug 2012 | 13 Aug 2013 |
+| Italy | IITB.MI | 5 Sep 2012 | 5 Sep 2013 |
+| Netherlands, Belgium, Austria, Finland, Ireland, Portugal | EUNH.DE | 17 Apr 2009 | 19 Apr 2010 |
+
+Yahoo's history for CSBGC0 begins in January 2008, not at the fund's 2003 launch, so Switzerland covers the end of the 2008 crisis but not September to December 2008. The euro-area-leg markets cover the euro-area debt crisis of 2011 and 2012.
+
+**Power with these start dates.** Re-estimated as in Section 5, with each discovery market standing in for one primary hold-out market over that market's window: the minimum detectable effect with 80% power is 0.330 for Threshold and 0.245 for Calendar (5% two-sided), and 0.394 and 0.292 with a Bonferroni adjustment over four tests (`a10_mde_earliest.csv`). These replace the figures in Section 5.
+
+**Extended block (outside the data rules).** Every other market with usable data is kept as a labelled check, C21. These markets enter no confirmatory test and no adjusted family; the paper names the rule each one breaks.
+
+| Market | Bond leg | Start date | Rule broken | Diagnostic |
+|---|---|---|---|---|
+| Japan | 2510.T (NOMURA-BPI) | 7 Dec 2018 | Liquidity: 17.8% zero-return days | Under yield curve control JGB prices barely moved: median daily move 10.7bp against a tick of about 1bp, and 61% of zero-return days had trading volume |
+| Singapore | A35.SI (ABF Singapore) | 2 Jan 2009 | Liquidity (15.4% zero-return days) and composition (quasi-government bonds) | 94% of zero-return days had trading volume |
+| Sweden | XACT Obligation (XACT-OBLIGATION.ST) | 9 Feb 2017 | Listed after 2013; holds covered mortgage bonds | 10.0% zero-return days |
+| New Zealand | NGB.NZ | 14 Jul 2021 | Listed in 2020, after the 2013 cutoff | 9.3% zero-return days; main window under two years |
+
+Equity indices for the extended block, fixed now: Japan ^N225 (price), fallback 1306.T (TOPIX ETF); Singapore ^STI; Sweden ^OMX; New Zealand ^NZ50. They meet the equity rules of Section 3b.
+
+**Excluded for lack of data.** Hong Kong: Yahoo holds the ABF Hong Kong fund only from April 2024, too short for any test before the March 2023 break. Norway and Denmark: no local government bond ETF.
+
+**Reporting.** The paper reports, in this order: the primary five (confirmatory), the euro-area bloc (C20), the extended block (C21), and a pooled summary over every market with data (twenty markets with the discovery five), labelled as the broadest and least clean estimate.
+
 ## 3b. Data requirements
 
 Every series must meet these rules; a market that fails any of them is dropped and recorded before any equity return is computed.
 
-1. **Equity index (all hold-out markets).** Daily closes of the main local price index from Yahoo, from 2 January 2013 to 30 September 2026, with no gap longer than ten weekdays and at most 1% of weekdays missing outside local holidays. Coverage is checked from dates alone, before any return is computed. Tickers, fixed now, with one named fallback where the first may return no data: Netherlands ^AEX; Belgium ^BFX; Austria ^ATX; Finland ^OMXH25, fallback ^OMXHPI; Ireland ^ISEQ; Portugal PSI20.LS, fallback ^PSI20; Switzerland ^SSMI; Korea ^KS11; Italy FTSEMIB.MI; France ^FCHI; Spain ^IBEX.
+1. **Equity index (all hold-out markets).** Daily closes of the main local price index from Yahoo, from one year before the market's start date (Section 3c) to 30 November 2026, with no gap longer than ten weekdays and at most 1% of weekdays missing outside local holidays. Coverage is checked from dates alone, before any return is computed. Tickers, fixed now, with one named fallback where the first may return no data: Netherlands ^AEX; Belgium ^BFX; Austria ^ATX; Finland ^OMXH25, fallback ^OMXHPI; Ireland ^ISEQ; Portugal PSI20.LS, fallback ^PSI20; Switzerland ^SSMI; Korea ^KS11; Italy FTSEMIB.MI; France ^FCHI; Spain ^IBEX.
 2. **Close alignment.** Every equity and bond series is a closing price on the local or euro-area exchange. Close order (UTC): Australia, Korea, Europe, the Americas; used for the US signal lag and for D1.
 3. **Opens (C18 only).** Yahoo daily opens for each equity index; a market is left out of C18 if its open equals the previous close on more than 5% of days.
 4. **Volume (C16 only).** Daily volume of a local equity ETF tracking the main index, listed by 2013, where one exists; otherwise the market is left out of C16.
@@ -72,13 +106,13 @@ Every series must meet these rules; a market that fails any of them is dropped a
 
 ## 4. Signals, controls and windows
 
-As in Amendments 4, 5 and 7: Threshold signal averaged over bands 0% to 2.5%; Calendar signal reset at month-end; last-week indicator; momentum; current return; lagged US Threshold and US Calendar × last week from the last US close before the local close; 60% target. Main window: from the first date with a year of data (no earlier than 1 January 2014) to 17 March 2023. Full window: to 30 September 2026. Pooled regressions have market-specific constants and controls, common signal coefficients and standard errors clustered by date.
+As in Amendments 4, 5 and 7: Threshold signal averaged over bands 0% to 2.5%; Calendar signal reset at month-end; last-week indicator; momentum; current return; lagged US Threshold and US Calendar × last week from the last US close before the local close; 60% target. Main window: from each market's start date (Section 3c; for the discovery markets, Section 1) to 17 March 2023. Full window: to 30 November 2026. Pooled regressions have market-specific constants and controls, common signal coefficients and standard errors clustered by date.
 
 ## 5. Confirmatory tests (hold-out, run once)
 
 The primary tests H1 to H5 are run on the **five own-country hold-out markets** (Switzerland, Korea, Italy, France and Spain), which are the independent hold-out. The six euro-area-leg markets share a bond leg and a currency, so they enter as a correlated bloc: alone, and pooled with the five (C20). The power statement below applies to the five.
 
-- **H1.** Threshold coefficient, main window, which for the hold-out runs from the first date with a year of data (no earlier than 1 January 2014) to 17 March 2023 and does not overlap the post-break period of H4. Negative.
+- **H1.** Threshold coefficient, main window, which for each hold-out market runs from its start date (Section 3c) to 17 March 2023 and does not overlap the post-break period of H4. Negative.
 - **H2.** Calendar × last week coefficient, main window. Negative.
 - **H3.** Full window, Threshold × z(log RV), where RV is local realised volatility over the previous 22 trading days, standardised by its expanding mean and standard deviation (at least 252 days). Negative.
 - **H4.** Full window, every coefficient interacted with an indicator for dates from 20 March 2023; test on the Threshold interaction. Positive.
