@@ -186,3 +186,23 @@ None is supported. By the registered equivalence rule, the 90% intervals for H1 
 D1 local part, primary five: −0.044 (t −0.47, p 0.66). D2, the registered test of a local channel: within the four own-ETF European markets +0.012 (t 0.22, p 0.82); within all European hold-out markets −0.011 (t −0.36, p 0.71). No local channel is claimed.
 
 Euro-area bloc (C20): H1 +0.052, H2 −0.062, H3 −0.047, H4 +0.040, none significant. Appendix, extended block (Japan, Singapore, Sweden, New Zealand; outside the data rules): H1 −0.179 (t −1.52), D1 local −0.251 (t −2.22, p 0.024).
+
+## Amendment 10: registered checks (Section 7), run after the hold-out (29 December 2026)
+
+`a10_checks.py`, `a10_checks.csv`. Hold-out primary five, unless stated. Checks are labelled as such and carry no confirmatory weight.
+
+- Inference and data (C1): Driscoll-Kraay, excluding February to May 2020, and the bond ETF with distributions all leave H1 and H2 at zero (Threshold +0.021, −0.007, +0.022). H3 with z(RV) in levels: −0.112 (t −2.41), stronger than the registered log form (−0.093, t −1.74).
+- Reversal (C8, C9): with past returns interacted with volatility, the volatility interaction falls to −0.058 (t −0.76); with polynomial cumulative returns to −0.079 (t −1.45). In the hold-out, the weak state dependence is not separable from reversal.
+- Placebos (C10 to C12): the equity-only, 50/50, 80/20 and foreign-signal placebos are all null, as is the 60/40 signal beside them.
+- Common against local (C4, C6, C7): null in the hold-out; in all ten markets the local signal keeps −0.15 to −0.17 beside the US-move control and the global signal.
+- Direction (C13), quarter-ends (C17), agreement (C7): null; the family's Romano-Wolf p-values are 0.78 to 1.00 (primary five) and 0.43 to 0.49 (all ten).
+- Local projections (C3), mean-group (C15: +0.020 primary five; −0.102, t −1.47, all ten), Calendar sign split (C16), impact shape (C14): nothing in the hold-out.
+- Timing diagnostic (C18): after March 2023, overnight −0.038 and intraday −0.070, both null; nothing to separate, since there is no hold-out effect to decay.
+- France, Italy and Spain on the euro-area bond leg (C19): +0.143 against +0.135 on their own bond ETFs; the bond leg does not matter.
+- Not run: C2 (no hold-out market closes at or after the US close); the C16 volume control (no equity ETF volume series was fixed in advance).
+
+## Exploratory, after the hold-out (labelled post hoc)
+
+- Period or place (`a10x_period_or_place.csv`): the four discovery markets excluding Germany keep Threshold −0.382 (t −2.76) over 2013 to March 2023, the hold-out window.
+- Single markets (`a10x_single_markets.csv`), Threshold, main window: US −0.35 (t −3.2), UK −0.26 (−2.9), Canada −0.37 (−2.1), Australia −0.27 (−2.1), New Zealand −0.76 (−2.9, 416 days); Switzerland −0.17 (−1.5); the euro area, Japan and Korea near zero; Italy +0.27 (2.0).
+- Outlier audit (`a10x_audit_outliers.py`, `a10x_audit_outliers.csv`): Italy stays between +0.17 and +0.32 without the largest days, without large bond-leg days or without any single year (lowest without 2020, t 1.35); New Zealand stays negative under every exclusion. Neither is a data artefact; both are noisy.
