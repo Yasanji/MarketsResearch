@@ -169,7 +169,7 @@ All with the alignment fix (7.1). Pooled = Canada and Australia unless stated.
 
 ## Amendment 10: the single hold-out run (29 December 2026)
 
-Run with `a10_pipeline.py holdout` (pipeline commit 8f06e27, PR #22), started 09:52 UTC; hold-out equity data downloaded at that time for the first time. Data log: `a10_holdout_log.txt`. Austria and Finland were dropped by the registered equity coverage rule (missing days against the bond calendar above 1%; Finland's fallback index had a 273-day gap), so the euro-area bloc is the Netherlands, Belgium, Ireland and Portugal. The D2 stage was also run on its own with the same code, data and seed (`a10_run_d2.py`) because the appendix twenty-market stage before it in the holdout mode is slow; the bloc-weighted D2 check and the appendix pool were still running when this entry was written.
+Run with `a10_pipeline.py holdout` (pipeline commit 8f06e27, PR #22), started 09:52 UTC; hold-out equity data downloaded at that time for the first time. Data log: `a10_holdout_log.txt`. Austria and Finland were dropped by the registered equity coverage rule (missing days against the bond calendar above 1%; Finland's fallback index had a 273-day gap), so the euro-area bloc is the Netherlands, Belgium, Ireland and Portugal. The D2 stage was also run on its own with the same code, data and seed (`a10_run_d2.py`) because the appendix twenty-market stage before it in the holdout mode is slow; the appendix pool was still running when this entry was written. The bloc-weighted D2 check (euro-area-leg markets weighted 1/6) gives −0.021 (t −0.53, p 0.60) on the main window.
 
 Primary hold-out (Switzerland, Korea, Italy, France, Spain), `a10_holdout_primary.csv`:
 
