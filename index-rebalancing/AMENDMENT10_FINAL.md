@@ -126,7 +126,36 @@ The primary tests H1 to H5 are run on the **five own-country hold-out markets** 
 
 **Power of the hold-out (computed before any hold-out data).** With the start dates of Section 3c, the minimum effect detectable with 80% power is 0.330 for Threshold and 0.245 for Calendar at 5% two-sided, and 0.394 and 0.292 with a Bonferroni adjustment over four tests (`a10_mde_earliest.csv`; the first estimate, with a common 2014 start, is in `a10_mde.csv`). The discovery estimates (−0.265 and −0.162) are below these. H1 to H4 are therefore tests for effects at least as large as the minimum detectable effect, not for effects of any size.
 
-**Reading a null (equivalence rule).** For H1 and H2, the smallest effect of interest is the discovery estimate (Threshold −0.265, Calendar −0.162). A hold-out estimate whose two-sided 90% confidence interval excludes that value counts as evidence against an effect of the discovery size (a two one-sided tests reading at 5%). An estimate that is not significant and whose interval includes it is reported as inconclusive. The pooled estimates over all markets are descriptive and carry no confirmatory weight.
+**Reading a null (equivalence rule).** For H1 and H2, the smallest effect of interest is the discovery estimate (Threshold −0.265, Calendar −0.162). A hold-out estimate whose two-sided 90% confidence interval excludes that value counts as evidence against an effect of the discovery size (a two one-sided tests reading at 5%). An estimate that is not significant and whose interval includes it is reported as inconclusive. This is a heuristic bound, not a formal equivalence test: it is unadjusted for multiple testing and treats the discovery estimate as fixed. The paper therefore also reports the difference between the hold-out and discovery estimates with a standard error combining both. The pooled estimates over all markets are descriptive and carry no confirmatory weight.
+
+## 5a. Estimation lock (seventh revision, 29 December 2026, before any hold-out equity data)
+
+This section fixes every estimation choice for H1 to H5, D1, D1b and D2. Where it differs from earlier wording, it holds.
+
+**Base equation.** For market i on its trading day t, with y the next-day equity-minus-bond return (bond leg as in Section 3, euro-area-leg markets on EUNH):
+
+y(i,t+1) = a(i) + bT·Thr(i,t) + bC·Cal(i,t)·W4(i,t) + c1(i)·Cal(i,t) + c2(i)·W4(i,t) + c3(i)·Mom(i,t) + c4(i)·Ret(i,t) + c5(i)·ThrUS(i,t) + c6(i)·CalW4US(i,t) + e(i,t+1)
+
+The signal coefficients bT and bC are common across markets; the constant a(i) and the controls c1 to c6 are market-specific. ThrUS and CalW4US are the US signals from the last US close before market i's close, as in Amendment 7. Estimated by ordinary least squares, unweighted, on an unbalanced panel in which each market keeps its own trading days.
+
+**Tests.**
+- H1, H2: the base equation on the main window (each market's start date to 17 March 2023); tests on bT and bC.
+- H3: full window (to 30 November 2026), adding z(i,t) = standardised log realised volatility (Section 5) with a market-specific coefficient and Thr(i,t)·z(i,t) with a common coefficient; test on the interaction.
+- H4: full window, every term of the base equation (constants, controls and both signals) also interacted with P(t) = 1 from 20 March 2023; test on Thr·P.
+- H5: main window, adding Thr(i,t)·(L(i) − mean L), where L is log(pension assets / GDP) and the mean is over the markets in the regression, and the same for log(market capitalisation / GDP) and log(turnover ratio); common coefficients; test on the pension term.
+- D1 and D1b: Thr(i,t) replaced by its local and common parts (Section 6), each with a common coefficient; D1b adds the previous-day average of all markets' Threshold signals with a common coefficient. Main window.
+- D2: the base equation with a fixed effect for each date within a close-time group, estimated by demeaning y and every regressor across the group's markets on each date. Only dates on which at least two markets of the group trade are used. Main window; the full window is a check.
+
+**Inference.** Standard errors clustered by date (one cluster per calendar date across all markets). The wild bootstrap draws one Rademacher weight per date, shared by every market, imposes the null on the tested coefficient (restricted residuals), and uses B = 1,999 with seed 20261228. Romano–Wolf and Holm are applied to the bootstrap p-values as in Section 5.
+
+**The euro-area bloc in D2 and H5.** Same-date correlation within the bloc is already inside each date cluster. In addition:
+- D2 is reported for the four own-ETF European markets (Switzerland, Italy, France, Spain) first and for all ten European hold-out markets beside it.
+- A local channel is claimed only if the ten-market within-Europe Threshold coefficient is negative with bootstrap p below 0.05 and the four-market estimate is also negative.
+- Sensitivity, for D2 and H5: the six euro-area-leg markets weighted 1/6 each (so the bloc counts as one market), and the six dropped.
+
+**Calendars and missing data.** No return is filled across a closure; a market's signal and controls on day t use only its own closes up to t. A market's next-day return is its next own trading day. Dates in D2 are calendar dates in each market's own exchange calendar.
+
+**Framing rule restated.** H1 to H5, D1 and D2 are reported first and in full whatever their outcome, in the order of Section 5 and Section 6. The framing rule in PAPER_PLAN.md decides only the order of the abstract and introduction; it does not change which tests are primary or how any result is reported.
 
 ## 6. Headline tables, reported first (hold-out and all ten markets)
 
