@@ -53,6 +53,8 @@ The merged paper is a ten-market study: five discovery markets and five hold-out
 
 Pension depth (H5) is a secondary mechanism check; Germany's sign is reported as a caveat, not explained.
 
-If H3 is not supported in the hold-out, the paper leads with the ten-market replication and the decomposition, and says that state dependence did not hold out of sample.
+If H3 is not supported in the hold-out, the abstract and introduction lead with the replication and the decomposition, and say that state dependence did not hold out of sample. This changes only the order of the abstract and introduction: H1 to H5, D1 and D2 are reported first and in full whatever their outcome (AMENDMENT10_FINAL.md, Section 5a).
+
+Before the hold-out result is known, the paper presents the discovery tension symmetrically: the local part survives the previous-day common control (D1b, −0.233, t −2.71), while date fixed effects within the only same-close discovery pairs find nothing (UK and Germany +0.035; US and Canada −0.057). The European hold-out test is framed as a higher-powered test of that unresolved tension, not as a confirmation.
 
 Literature to add beyond the proposal: Gabaix and Koijen (inelastic markets), Brunnermeier and Pedersen (2009), Nagel (2012). All references checked before submission. Sequencing: SSRN first; journal (JIFMIM or RQFA, fees checked on the portal) after Rates Set by Rule (JFS-D-26-03444) has cleared intake at the Journal of Financial Stability.
