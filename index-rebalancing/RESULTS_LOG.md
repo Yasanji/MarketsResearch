@@ -166,3 +166,23 @@ All with the alignment fix (7.1). Pooled = Canada and Australia unless stated.
 **Economic value (6.9, 8.3).** Out-of-sample R-squared from 2010: US 1.0%, UK 0.10%, Australia 0.19%, Canada -0.37%, Germany -7.9%; Clark-West t: US 2.00, UK 3.07, Australia 2.27, Canada 1.61. Month-end trade Sharpe after 1bp a leg, 1999-2023: US 0.37, UK 0.59, Australia 0.42, Canada 0.20, Germany -0.37.
 
 **Reading.** The Threshold effect is the robust result: pooled, bootstrapped, Romano-Wolf adjusted, IVX, Driscoll-Kraay, spillover-controlled, stronger with Canada's same-day US signal, and equal across the two new markets. It weakens when four lagged returns are added and does not reverse, so it may partly capture short-run return dynamics rather than pure price pressure. The month-end effect behaves like price pressure (only in the last week, on the equity leg, reversing within ten days) but is weaker statistically: it fails Romano-Wolf and does not survive Canada's same-day US signal.
+
+## Amendment 10: the single hold-out run (29 December 2026)
+
+Run with `a10_pipeline.py holdout` (pipeline commit 8f06e27, PR #22), started 09:52 UTC; hold-out equity data downloaded at that time for the first time. Data log: `a10_holdout_log.txt`. Austria and Finland were dropped by the registered equity coverage rule (missing days against the bond calendar above 1%; Finland's fallback index had a 273-day gap), so the euro-area bloc is the Netherlands, Belgium, Ireland and Portugal. The D2 stage was also run on its own with the same code, data and seed (`a10_run_d2.py`) because the appendix twenty-market stage before it in the holdout mode is slow; the bloc-weighted D2 check and the appendix pool were still running when this entry was written.
+
+Primary hold-out (Switzerland, Korea, Italy, France, Spain), `a10_holdout_primary.csv`:
+
+| Test | Estimate | t | 90% CI | Bootstrap p | Romano–Wolf p |
+|---|---|---|---|---|---|
+| H1 Threshold | +0.021 | 0.19 | −0.161 to 0.202 | 0.862 | 0.966 |
+| H2 Calendar × last week | +0.028 | 0.39 | −0.088 to 0.144 | 0.712 | 0.966 |
+| H3 Threshold × z(log RV) | −0.093 | −1.74 | −0.181 to −0.005 | 0.110 | 0.308 |
+| H4 change after March 2023 | −0.053 | −0.30 | −0.339 to 0.233 | 0.760 | 0.966 |
+| H5 Threshold × log pension assets | +0.007 | 0.07 | −0.151 to 0.165 | 0.939 | |
+
+None is supported. By the registered equivalence rule, the 90% intervals for H1 and H2 exclude the discovery estimates (−0.265 and −0.162), so the hold-out is evidence against effects of the discovery size in these markets, not merely inconclusive.
+
+D1 local part, primary five: −0.044 (t −0.47, p 0.66). D2, the registered test of a local channel: within the four own-ETF European markets +0.012 (t 0.22, p 0.82); within all European hold-out markets −0.011 (t −0.36, p 0.71). No local channel is claimed.
+
+Euro-area bloc (C20): H1 +0.052, H2 −0.062, H3 −0.047, H4 +0.040, none significant. Appendix, extended block (Japan, Singapore, Sweden, New Zealand; outside the data rules): H1 −0.179 (t −1.52), D1 local −0.251 (t −2.22, p 0.024).
