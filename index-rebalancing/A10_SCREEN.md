@@ -57,3 +57,9 @@ All five markets are admitted. The hold-out is Switzerland, Korea, Italy, France
 | Japan | 2510.T | Dec 2017 to Sep 2026 | 18.2% | 6 weekdays | No: fails the 10% rule |
 
 Source: `a10_bond_liquidity_ext.csv`. No equity series for any hold-out market has been downloaded.
+
+## Country inputs for H5 and C15 (29 December 2026, before any hold-out equity data)
+
+`a10_macro_inputs.csv`. Pension assets: OECD Pension Markets in Focus 2025, Table A.3 (total assets managed by pension providers, % of GDP), from the annex workbook at stat.link/s2c3zk; end-2024 for all twenty markets (`a10_pmif2025_tableA3.csv`). Market capitalisation (% of GDP) and turnover ratio of domestic shares: World Bank WDI (CM.MKT.LCAP.GD.ZS, CM.MKT.TRNR), end-2024 or the nearest year available, as registered.
+
+Years other than 2024, recorded as the rule requires: UK 2022 (both); Italy 2014 (both); France 2018 and 2015; Netherlands 2017 and 2014; Belgium 2018 and 2014; Finland 2004 (both); Ireland 2018; Portugal 2018 and 2014; Sweden 2003 (both); Singapore turnover 2019. Of the primary five, only Italy's and France's World Bank figures are not from 2024. Finland's 2004 market capitalisation (10.3% of GDP) looks implausible; Finland enters only the euro-area bloc check.
