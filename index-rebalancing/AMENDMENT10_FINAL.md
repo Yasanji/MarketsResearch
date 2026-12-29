@@ -12,6 +12,8 @@ Revised a fourth time on 29 December 2026 after a second review, still before an
 
 Revised a fifth time on 29 December 2026, still before any hold-out equity data: each hold-out market starts as early as its bond leg allows; every market's full window ends on 30 November 2026; and every market with usable data is kept, those outside the data rules in a separate, labelled block (Section 3c).
 
+Revised a sixth time on 29 December 2026 after a third review, still before any hold-out equity data: the test of a local channel is date fixed effects within markets that close together (D2, chiefly the ten European hold-out markets); a null on H1 to H4 is read by an equivalence rule; the extended block moves to an appendix; data-handling and tradability rules are added; the price-impact calculation and C18 are demoted.
+
 This document is the single statement of the design and replaces, as the single statement of the design, `AMENDMENT10.md` (PR #7), `A10_SCREEN.md` with clarification 10.1 (PR #8), `AMENDMENT10_2.md` (PR #9) and `AMENDMENT10_3.md` (PR #10). Those files stay in the repository as the dated record. Where they differ from this document, this document holds.
 
 ## 1. Design in brief
@@ -81,7 +83,7 @@ Yahoo's history for CSBGC0 begins in January 2008, not at the fund's 2003 launch
 
 | Market | Bond leg | Start date | Rule broken | Diagnostic |
 |---|---|---|---|---|
-| Japan | 2510.T (NOMURA-BPI) | 7 Dec 2018 | Liquidity: 17.8% zero-return days | Under yield curve control JGB prices barely moved: median daily move 10.7bp against a tick of about 1bp, and 61% of zero-return days had trading volume |
+| Japan | 2510.T (NOMURA-BPI) | 7 Dec 2018 | Liquidity: 17.8% zero-return days | None claimed; the fund's NAV history is not freely available to test why |
 | Singapore | A35.SI (ABF Singapore) | 2 Jan 2009 | Liquidity (15.4% zero-return days) and composition (quasi-government bonds) | 94% of zero-return days had trading volume |
 | Sweden | XACT Obligation (XACT-OBLIGATION.ST) | 9 Feb 2017 | Listed after 2013; holds covered mortgage bonds | 10.0% zero-return days |
 | New Zealand | NGB.NZ | 14 Jul 2021 | Listed in 2020, after the 2013 cutoff | 9.3% zero-return days; main window under two years |
@@ -90,7 +92,7 @@ Equity indices for the extended block, fixed now: Japan ^N225 (price), fallback 
 
 **Excluded for lack of data.** Hong Kong: Yahoo holds the ABF Hong Kong fund only from April 2024, too short for any test before the March 2023 break. Norway and Denmark: no local government bond ETF.
 
-**Reporting.** The paper reports, in this order: the primary five (confirmatory), the euro-area bloc (C20), the extended block (C21), and a pooled summary over every market with data (twenty markets with the discovery five), labelled as the broadest and least clean estimate.
+**Reporting.** The main text reports the primary five (confirmatory) and the euro-area bloc (C20). The extended block (C21) and a pooled summary over every market with data (twenty markets with the discovery five) are reported in an appendix only, the pooled summary as descriptive and the least clean estimate.
 
 ## 3b. Data requirements
 
@@ -103,6 +105,8 @@ Every series must meet these rules; a market that fails any of them is dropped a
 5. **Pension assets.** OECD Pension Markets in Focus 2025, total funded pension assets as a share of GDP, end-2024; the nearest year if a market is missing, recorded.
 6. **Market size and liquidity.** World Bank World Development Indicators: market capitalisation of listed domestic companies (% of GDP) and stocks traded, turnover ratio of domestic shares (%), end-2024 or the nearest year available, recorded.
 7. **Calendars.** Each market keeps its own trading calendar; no returns are forward-filled across closures, and the month-end Calendar signal uses each market's own last trading day.
+8. **Corporate actions and splicing.** Bond and equity legs use Yahoo closes adjusted for splits and not for distributions; no NAV series is used or spliced; no ticker changes or delistings are known for the admitted series. Any daily bond-ETF return beyond ±5% is checked against the fund's distribution and split records before use; a confirmed distribution day is set to the price change excluding the distribution, and an unexplained one is recorded and kept.
+9. **Tradability (descriptive).** For every equity and bond leg, the Abdi and Ranaldo (2017) bid-ask spread estimate from daily close, high and low prices, by year, reported beside the results.
 
 ## 4. Signals, controls and windows
 
@@ -120,13 +124,17 @@ The primary tests H1 to H5 are run on the **five own-country hold-out markets** 
 
 **Multiple testing.** Romano–Wolf step-down over H1 to H4 from a joint wild bootstrap by date (Rademacher, B = 1,999, seed 20261228); Holm over H1 to H5 alongside. In every pooled test, H5 included, standard errors are clustered by date, and the wild bootstrap draws one weight per date shared by all markets, so correlation across markets on the same day, within the euro area or otherwise, is kept in the inference. Supported if the adjusted p-value is below 0.05 and the sign matches.
 
-**Power of the hold-out (computed before any hold-out data).** Using the five discovery markets over the hold-out's main window (January 2014 to March 2023, 11,571 market-days) as a proxy, the standard error of the pooled Threshold coefficient is 0.134 and of Calendar × last week 0.105 (`a10_mde.csv`). The minimum effect detectable with 80% power is 0.376 for Threshold and 0.293 for Calendar at 5% two-sided, and 0.448 and 0.350 with a Bonferroni adjustment over four tests. The discovery estimates (−0.265 and −0.162) are below these, so the hold-out alone has roughly even odds of detecting an effect of the discovery size. A hold-out null on H1 or H2 will therefore be reported as "no effect larger than about the minimum detectable effect", with its confidence interval, and not as evidence that the effect is absent. The pooled ten-market test carries the inference on size.
+**Power of the hold-out (computed before any hold-out data).** With the start dates of Section 3c, the minimum effect detectable with 80% power is 0.330 for Threshold and 0.245 for Calendar at 5% two-sided, and 0.394 and 0.292 with a Bonferroni adjustment over four tests (`a10_mde_earliest.csv`; the first estimate, with a common 2014 start, is in `a10_mde.csv`). The discovery estimates (−0.265 and −0.162) are below these. H1 to H4 are therefore tests for effects at least as large as the minimum detectable effect, not for effects of any size.
+
+**Reading a null (equivalence rule).** For H1 and H2, the smallest effect of interest is the discovery estimate (Threshold −0.265, Calendar −0.162). A hold-out estimate whose two-sided 90% confidence interval excludes that value counts as evidence against an effect of the discovery size (a two one-sided tests reading at 5%). An estimate that is not significant and whose interval includes it is reported as inconclusive. The pooled estimates over all markets are descriptive and carry no confirmatory weight.
 
 ## 6. Headline tables, reported first (hold-out and all ten markets)
 
 **D1.** Each market's Threshold signal is split into a common part and a local part. The common part is the mean of all ten markets' Threshold signals as known at that market's close: a market that closes at or before it enters with that day's value, one that closes later with its previous value (close order in UTC: Australia, Korea, Europe, the Americas). The local part is the market's deviation from that mean. Both enter the H1 regression with common coefficients, with and without the global-move control of check C4. The paper reports this table before the single-market results, because it shows how much of the effect is common across markets and whether the local part adds anything. Predictions: both coefficients negative. Not part of the Romano–Wolf family.
 
-**D2.** Date fixed effects on the H1 and H2 regressions, on dates with at least two markets, reported beside D1. Markets close at different times, so a calendar date is not a common moment; the paper says so and reads D1 as the timing-correct version.
+**D1b.** D1 with every market's previous-day Threshold signal, averaged, added as a control. If D1's local part were stale global drift, it would fall towards zero.
+
+**D2. The test of a local channel.** Date fixed effects on the H1 and H2 regressions within groups of markets that close at the same time, so that each date is a common moment: Europe (17:30 CET: Switzerland, Italy, France and Spain with the six euro-area-leg markets in the hold-out; the UK and Germany in the discovery sample) and the Americas (the US and Canada). The Threshold coefficient within the ten-market European hold-out group, with a wild bootstrap by date, is the decisive test: the paper claims a local channel only if it is negative with p below 0.05. Date fixed effects across all markets regardless of close time are reported as a check, with the timing caveat.
 
 ## 7. Checks (labelled as such in the paper; run on the hold-out and on all ten markets)
 
@@ -160,7 +168,7 @@ The primary tests H1 to H5 are run on the **five own-country hold-out markets** 
 **Timing of the post-2023 change**
 - C19. France, Italy and Spain on the euro-area bond leg.
 - C20. The six euro-area-leg markets as a bloc, alone and pooled with the five own-country markets, including the comparison of France, Italy and Spain on their own bond ETFs and on the euro-area leg (C19).
-- C18. The next-day equity return is split into an overnight part (close to open) and an intraday part (open to close), on the equity leg only. The H4 regression is run on each part. Crowding by traders acting ahead of rebalancers predicts that after March 2023 the Threshold effect moves towards the overnight part and away from the intraday part; a decline in mechanical rebalancing predicts both parts weaken together. Test: the difference between the two post-2023 interactions. A market is left out of C18 if its index open equals the previous close on more than 5% of days, since Yahoo opens are then not real opens.
+- C18 (diagnostic, not a test). The next-day equity return is split into an overnight part (close to open) and an intraday part (open to close), on the equity leg only. The H4 regression is run on each part. Crowding by traders acting ahead of rebalancers predicts that after March 2023 the Threshold effect moves towards the overnight part and away from the intraday part; a decline in mechanical rebalancing predicts both parts weaken together. Test: the difference between the two post-2023 interactions. A market is left out of C18 if its index open equals the previous close on more than 5% of days, since Yahoo opens are then not real opens.
 
 C7, C13 and C17 form one family with its own Romano–Wolf step-down (wild bootstrap by date, B = 1,999), separate from H1 to H4. The other checks are reported without adjustment and are described as such.
 
@@ -168,7 +176,7 @@ C7, C13 and C17 form one family with its own Romano–Wolf step-down (wild boots
 
 ## 7a. Descriptive analyses (in the paper, not tests)
 
-- **Implied price impact.** For each market, the Threshold coefficient divided by the share of the equity market traded by mechanical rebalancers for a unit of drift, proxied by pension assets in equities as a share of market capitalisation (OECD, World Bank). Read in the framework of Gabaix and Koijen's inelastic markets hypothesis, as a rough measure of how much a flow of 1% of market capitalisation moves prices, with the proxy's limits stated.
+- **Implied price impact (appendix only).** A back-of-envelope figure: the Threshold coefficient divided by pension assets in equities as a share of market capitalisation. It is not presented as an estimate of demand elasticity or as evidence for the inelastic markets hypothesis, because rebalancing quantities are not observed.
 - **Cost to rebalancers.** The annual return a 60/40 investor in each market forgoes by trading at the close on which the signal is observed rather than a day later, from the estimated coefficients and each market's realised drift, before and after March 2023.
 - **Legs.** The H1 regression with the next-day equity return and the next-day bond return as separate dependent variables, shown as a main-text table.
 
@@ -187,7 +195,9 @@ All results on the discovery sample under Amendments 1 to 8 and the rough Amendm
   - Four non-US: common −0.176 (t −1.31, p 0.203); local −0.268 (t −3.29, p 0.001).
   - Four non-US with the US-move control: common −0.217 (t −2.36, p 0.021); local −0.263 (t −4.92, p 0.001).
 
-On the discovery sample the common part in D1 is the mean over its five markets, as known at each close. A first run of D1 used each date's mean without regard to closing times, which let US drift known only after the Australian and European closes into the common part; it was corrected before this file was committed, and only the corrected numbers are reported. No price data for any hold-out market had been downloaded. Checks C6, C8 to C12, C14 and C15 (mean-group) and C16 have not been run on any market. H5 has not been run in its panel form on any market.
+On the discovery sample the common part in D1 is the mean over its five markets, as known at each close. A first run of D1 used each date's mean without regard to closing times, which let US drift known only after the Australian and European closes into the common part; it was corrected before this file was committed, and only the corrected numbers are reported. No price data for any hold-out market had been downloaded. Checks C6, C8 to C12, C14 and C15 (mean-group) and C16 have not been run on any market.
+
+On 29 December 2026, after the third review and before this revision, on the discovery sample (`a10_step0e_D1_timing.py`, `merged_D1_timing.csv`): D1b leaves the local part at −0.233 (t −2.71), against −0.231 (t −3.13) without it. Date fixed effects within same-close groups give a local Threshold coefficient of +0.035 (t 0.44) within the UK and Germany and −0.057 (t −0.83) within the US and Canada; each group has two markets, and Germany starts in 2014. A third specification that added signals from markets closing after the local close was run and discarded because it uses information not known at the close. H5 has not been run in its panel form on any market.
 
 ## 9. Unchanged
 
