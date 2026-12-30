@@ -1,0 +1,542 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[authoryear,round]{natbib}
+\bibpunct{(}{)}{;}{a}{,}{,}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\onehalfspacing
+
+\title{Does Rebalancing Pressure Travel?\\A Pre-Registered Out-of-Sample Test across Developed Markets\thanks{The pre-registration, every amendment, the code and all results are public with time stamps. An anonymised copy for review is at \url{https://anonymous.4open.science/r/MarketsResearch-263E/}.}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Harvey, Mazzoleni and Melone show that the drift of a 60/40 portfolio away from its target predicts next-day US equity-minus-bond returns. I ask whether a market's own drift predicts its own returns elsewhere in the developed world. In a discovery sample of the US, UK, Germany, Canada and Australia it does: the Threshold signal has a coefficient of $-0.261$ ($t=-3.36$), the effect is larger in volatile periods, and it has weakened since March 2023. I then registered a hold-out of Switzerland, Korea, Italy, France and Spain, fixing every test, estimator and data rule publicly before any of its equity data were downloaded, and ran it once. The Threshold coefficient is $+0.021$, which differs from the discovery estimate by $0.282$ ($z=2.09$); its 90\% interval excludes the discovery estimate, and an equivalence test rejects an effect of that size ($p=0.005$). Among European markets that close at the same moment, local drift predicts nothing, and the hold-out's volatility interaction cannot be separated from reversal after large moves. In exploratory analysis the effect is confined to the US, UK, Canada and Australia, where it is concentrated in volatile years and has faded since 2024. The results bound how far a prominent return predictor extends across markets.
+
+\medskip
+\noindent\textbf{Keywords:} Out-of-sample testing; Portfolio rebalancing; Pre-registration; Price pressure; Return predictability
+
+\noindent\textbf{JEL:} G11, G12, G14, G15
+\end{abstract}
+
+\section{Introduction}
+
+A balanced portfolio held at a fixed weight drifts as equities and bonds move. When equities outperform, the equity weight rises above target and a mechanical rebalancer must sell equities and buy bonds; when they underperform, the reverse. If enough capital follows such rules and markets absorb the trades imperfectly, the drift should predict the next day's equity-minus-bond return with a negative sign. \citet{harvey2025} document this in the US, using a Threshold signal, which measures drift that has not yet triggered a rebalance, and a Calendar signal, which measures drift accumulated since the last month-end. Their international evidence uses US signals to predict foreign returns.
+
+This paper asks a narrower and, I think, more demanding question: does a market's own rebalancing drift predict its own returns, and does that hold in markets nobody has yet examined? Answering it credibly is harder than it looks. Daily return predictability is small, the choices that turn a hypothesis into a regression are many, and an author who sees the data first can, without intending to, settle on the version that works. I therefore split the evidence in two. Five markets that had already been studied form a discovery sample. Five further markets form a hold-out whose market list, data rules, equations, estimator, inference and reading of a null were registered publicly before any of their equity data were downloaded, and which was then run once.
+
+The discovery sample reproduces the US pattern with local signals. Across the US, UK, Germany, Canada and Australia, the pooled Threshold coefficient is $-0.261$ ($t=-3.36$), the Calendar signal in the last week of the month is $-0.144$ ($t=-2.46$), the Threshold effect is larger when realised volatility is high, and it weakened markedly after March 2023. All four survive a Romano--Wolf adjustment for multiple testing.
+
+The hold-out does not. In Switzerland, Korea, Italy, France and Spain, the Threshold coefficient is $+0.021$ with a 90\% confidence interval of $-0.161$ to $0.202$, and the Calendar coefficient is $+0.028$. Because both intervals exclude the discovery estimates, the registered equivalence rule reads the hold-out as evidence against an effect of the discovery size, not as an inconclusive null. Date fixed effects within the European markets that close at 17:30 CET, which compare markets at the same moment, find no local channel ($-0.011$, $p=0.71$). Four further euro-area markets, a battery of placebos and every registered check point the same way.
+
+Exploratory analysis in Section~\ref{sec:why}, all of it post hoc, places the effect in the US, UK, Canada and Australia, where it differs from the hold-out on the same dates, mainly in the volatile years 2020 to 2022, and shows that it has also faded in those four markets since 2024.
+
+The paper makes three contributions. First, it places a boundary on a prominent recent result. Rebalancing pressure on equity-minus-bond returns is a feature of a few markets, and the hold-out's failure is a difference between markets visible in the same years, separate from the later fade in the original markets. Second, it is a fully pre-registered out-of-sample test in empirical asset pricing, with a stated rule for interpreting a null, which responds to the concern, raised by \citet{harvey2016} and \citet{mclean2016}, that many published predictors do not survive outside their discovery sample. Third, it documents how such results go wrong: an omitted term in an earlier specification that produced false German results, a timing error in a cross-market decomposition that I caught before publication, and the gap between discovery and hold-out reported here.
+
+The paper relates to work on the price effects of predictable institutional trading. \citet{etula2020} show monthly patterns linked to institutional liquidity needs, and turn-of-the-month effects are documented across many markets \citep{lakonishok1988,mcconnell2008}. \citet{camanho2022} study the currency effects of rebalancing foreign equity holdings, and \citet{parker2023} the market effects of target-date funds, whose fixed glide paths make them mechanical rebalancers. \citet{gabaix2022} argue that demand for equities is inelastic enough for modest flows to move prices, and \citet{brunnermeier2009} that liquidity provision weakens when it is most needed, which would make rebalancing pressure state-dependent. A competing reading of state dependence is that short-run reversal strengthens when volatility is high \citep{nagel2012}; Section~\ref{sec:checks} tests the two against each other. On the mechanics of the close, \citet{bogousslavsky2023} find that closing-auction volume in the US rises with passive ownership and institutional rebalancing.
+
+The distinction between local and US signals matters for how the original international evidence is read. If US drift predicts foreign returns because US-based rebalancers hold and trade foreign equities, local drift need not matter abroad. If every market's own balanced investors create pressure, local drift should predict local returns wherever such investors are large. The hold-out favours the first reading for the markets studied: the US signal stays in every regression as a control, and the local signal adds nothing outside a few markets.
+
+\section{Design and registration}\label{sec:design}
+
+\subsection{Signals and the base equation}
+
+For each market I form a 60/40 portfolio of the main local equity price index and a local government bond leg, and let its weights drift with daily returns. The Threshold signal is the deviation of the equity weight from 60\%, reset whenever it moves beyond a band, averaged over bands from 0\% to 2.5\%. The Calendar signal is the same deviation reset at each month-end, and enters interacted with an indicator for the last five trading days of the month. Both legs exclude income, so the drift reflects price changes alone. For market $i$ on its trading day $t$, with $y_{i,t+1}$ the next-day equity-minus-bond return,
+\begin{equation}
+y_{i,t+1} = a_i + b_T\,\mathrm{Thr}_{i,t} + b_C\,\mathrm{Cal}_{i,t}W_{i,t} + c_i'X_{i,t} + e_{i,t+1},
+\end{equation}
+where $W$ is the last-week indicator and $X$ contains the Calendar signal alone, the last-week indicator, a momentum measure, the current return, and the US Threshold and Calendar signals from the last US close before the local close. The signal coefficients $b_T$ and $b_C$ are common across markets; the constants and controls are market-specific. Estimation is by ordinary least squares on an unbalanced panel in which each market keeps its own trading days. Standard errors are clustered by calendar date, and p-values come from a wild bootstrap that draws one Rademacher weight per date shared by every market, with the null imposed and 1,999 draws.
+
+\subsection{Registered tests}
+
+The registered tests are: H1, the Threshold coefficient over each market's main window to 17 March 2023; H2, the Calendar coefficient over the same window; H3, the interaction of Threshold with standardised log realised volatility over the full window to 30 November 2026; H4, the change in the Threshold coefficient from 20 March 2023, with every coefficient allowed to change; and H5, the interaction of Threshold with log pension assets relative to GDP, with market capitalisation and turnover as controls. A Romano--Wolf step-down \citep{romano2005} adjusts H1 to H4, and Holm's method \citep{holm1979} H1 to H5. Two headline tables are registered alongside: D1 splits each market's Threshold signal into a common part, the average of all markets' signals as known at that market's close, and a local part; D2 estimates H1 and H2 with date fixed effects within groups of markets that close at the same time. The local channel is claimed only if the Threshold coefficient within the European hold-out group is negative with $p<0.05$ and the estimate for the four European markets with their own bond ETFs is also negative.
+
+\subsection{Reading a null}
+
+A hold-out of a few markets has limited power. Before any hold-out data were seen, I estimated the minimum detectable effect by using the discovery markets over the hold-out markets' windows as proxies. With 80\% power at 5\%, it is 0.330 for Threshold and 0.245 for Calendar, or 0.394 and 0.292 after adjusting for four tests, all above the discovery estimates. H1 to H4 are therefore tests for large effects. To read a null, I registered an equivalence rule: a hold-out estimate whose 90\% interval excludes the discovery estimate counts as evidence against an effect of that size, and otherwise the null is inconclusive.\footnote{The registered smallest effects of interest are the discovery estimates available when the rule was written, $-0.265$ for Threshold and $-0.162$ for Calendar, estimated on data to 30 September 2026. The discovery estimates in Table~\ref{tab:disc}, $-0.261$ and $-0.144$, come from the same specification on data refreshed to 30 November 2026, and are the values used for the differences in Table~\ref{tab:hold}. The hold-out intervals for H1 and H2 exclude both sets of values.} The rule is a heuristic bound. It is unadjusted for multiple testing and treats the discovery estimate as fixed, so it falls short of a formal equivalence test \citep{lakens2017}, and I therefore also report the difference between hold-out and discovery estimates with a standard error that combines both.
+
+\subsection{Samples and data}
+
+Table~\ref{tab:sample} lists the markets. The discovery sample uses official ten-year yields converted to bond returns. For the hold-out, the binding constraint is a free daily government bond return series aligned to the local close, so the bond leg is a government bond ETF that holds the country's own bonds, listed by 2013 and still trading. Each market starts a year after its bond ETF's first close, to give the momentum control a year of history. A screen on composition and listing date, then a liquidity rule applied to bond prices only, admitted five markets. Six smaller euro-area markets enter as a separate bloc on a euro-area government bond ETF, since investors there hold euro-area government bonds broadly; two of them, Austria and Finland, were then dropped by the registered equity coverage rule. Japan, Singapore, Sweden and New Zealand have usable data but each breaks a data rule, so they appear only in the appendix. Pension assets come from the OECD's \emph{Pension Markets in Focus 2025} \citep{oecd2025}, and market capitalisation and turnover from the World Bank, at end-2024 or the nearest year available.
+
+\begin{table}[t]\centering\small
+\caption{Markets, bond legs and sample periods}\label{tab:sample}
+\begin{tabularx}{\textwidth}{ll>{\raggedright\arraybackslash}Xl}
+\toprule
+Sample & Market & Bond leg & Main window starts \\
+\midrule
+Discovery & US, UK, Australia & Official 10-year yield & January 1999 \\
+ & Canada & Official 10-year yield & January 2002 \\
+ & Germany & Euro-area AAA 10-year yield (ECB) & March 2014 \\
+\addlinespace
+Hold-out & Switzerland & iShares Swiss Domestic Govt Bond 7--15 & January 2009 \\
+ & Korea & KOSEF 10Y KTB & October 2012 \\
+ & Spain, France, Italy & iShares country Govt Bond ETFs & May to September 2013 \\
+\addlinespace
+Euro bloc & Netherlands, Belgium, Ireland, Portugal & iShares Core \texteuro{} Govt Bond (EUNH) & April 2010 to May 2014 \\
+\bottomrule
+\end{tabularx}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+Notes: all main windows end on 17 March 2023 and full windows on 30 November 2026. Equity legs are local price indices. Austria and Finland were dropped from the euro bloc by the registered coverage rule. The full screen, including excluded markets, is in Appendix~\ref{app:screen}.
+\end{minipage}
+\end{table}
+
+\subsection{Use of generative AI}
+
+I used generative AI tools throughout this project. Claude (Anthropic) wrote and ran, under my direction, the code that downloads the data, builds the signals and estimates every test; it also drafted the registration documents and the text of this paper, and checked the references against their publishers' records. Gemini (Google) reviewed the registration and successive drafts as a critical reader, and several design choices, including the date fixed effects test within markets that close together and the lock on the estimator before the hold-out run, were refined after its comments. I took every design decision, and each is recorded with its date in the public registration. I checked the code against the registered specification, every reported number against the output files and every reference, and I take full responsibility for the paper.
+
+\section{Discovery results}
+
+Table~\ref{tab:disc} reports the registered tests on the five discovery markets. The Threshold and Calendar signals both predict next-day returns with the expected negative sign. The Threshold effect is larger when volatility is high, consistent with liquidity being scarcer when rebalancers need it most, and it weakened after March 2023 by enough to remove most of it. All four survive the multiple-testing adjustment. The pension interaction does not.
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Discovery sample: registered tests}\label{tab:disc}
+\begin{tabular}{lrrrr}
+\toprule
+Test & Estimate & $t$ & Bootstrap $p$ & Romano--Wolf $p$ \\
+\midrule
+H1 Threshold & $-0.261$ & $-3.36$ & 0.001 & 0.005 \\
+H2 Calendar $\times$ last week & $-0.144$ & $-2.46$ & 0.020 & 0.029 \\
+H3 Threshold $\times$ volatility & $-0.126$ & $-2.72$ & 0.012 & 0.029 \\
+H4 Change after March 2023 & $+0.398$ & $2.76$ & 0.010 & 0.029 \\
+H5 Threshold $\times$ pension assets & $-0.110$ & $-1.03$ & 0.309 & \\
+\addlinespace
+D1 local part & $-0.231$ & $-3.16$ & 0.002 & \\
+D1 common part & $-0.296$ & $-2.67$ & 0.004 & \\
+D1b local part, previous-day common added & $-0.234$ & $-2.77$ & 0.008 & \\
+D2 within UK and Germany & $+0.035$ & $0.44$ & 0.65 & \\
+D2 within US and Canada & $-0.057$ & $-0.83$ & 0.41 & \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.85\textwidth}\footnotesize\smallskip
+Notes: pooled regressions of next-day equity-minus-bond returns on the base equation; standard errors clustered by date; wild bootstrap by date with 1,999 draws. Holm $p$-values for H1 to H5 are 0.005, 0.039, 0.038, 0.038 and 0.309.
+\end{minipage}
+\end{table}
+
+The decomposition already shows a tension that the hold-out was designed to resolve. Both the common and the local parts of the signal predict returns, and the local part is unchanged when the previous day's common signal is added, which rules out stale global drift as its source. Yet within the only pairs of discovery markets that close together, the local effect is near zero. Each pair has two markets and Germany starts only in 2014, so these tests are weak, but they mean the discovery sample alone cannot establish a local channel. I report the tension here, before the hold-out result is shown.
+
+\section{Hold-out results}
+
+Table~\ref{tab:hold} reports the hold-out, run once. None of the registered tests is supported. For H1 and H2, the 90\% intervals exclude the discovery estimates, so by the registered rule the hold-out is evidence against effects of the discovery size in these markets. The difference between the hold-out and discovery Threshold coefficients is $0.282$ with a combined standard error of $0.135$ ($z=2.09$, $p=0.037$); for the post-2023 change it is $-0.451$ ($z=-1.99$, $p=0.046$).
+
+\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Hold-out: registered tests, run once}\label{tab:hold}
+\begin{tabular}{lrrcrr}
+\toprule
+Test & Estimate & $t$ & 90\% interval & Romano--Wolf $p$ & Minus discovery \\
+\midrule
+\multicolumn{6}{l}{\emph{Primary hold-out: Switzerland, Korea, Italy, France, Spain}} \\
+H1 Threshold & $+0.021$ & $0.19$ & $[-0.161,\ 0.202]$ & 0.966 & $0.282$ ($z=2.09$) \\
+H2 Calendar $\times$ last week & $+0.028$ & $0.39$ & $[-0.088,\ 0.144]$ & 0.966 & $0.172$ ($z=1.88$) \\
+H3 Threshold $\times$ volatility & $-0.093$ & $-1.74$ & $[-0.181,\ -0.005]$ & 0.308 & $0.033$ ($z=0.46$) \\
+H4 Change after March 2023 & $-0.053$ & $-0.30$ & $[-0.339,\ 0.233]$ & 0.966 & $-0.451$ ($z=-1.99$) \\
+H5 Threshold $\times$ pension assets & $+0.007$ & $0.07$ & $[-0.151,\ 0.165]$ & & $0.117$ ($z=0.82$) \\
+\addlinespace
+D1 local part & $-0.044$ & $-0.47$ & & & \\
+D1b local part & $-0.068$ & $-0.73$ & & & \\
+\addlinespace
+\multicolumn{6}{l}{\emph{Euro bloc: Netherlands, Belgium, Ireland, Portugal}} \\
+H1 Threshold & $+0.052$ & $0.44$ & $[-0.144,\ 0.249]$ & 0.853 & \\
+H2 Calendar $\times$ last week & $-0.062$ & $-0.90$ & $[-0.176,\ 0.052]$ & 0.808 & \\
+H3 Threshold $\times$ volatility & $-0.047$ & $-0.96$ & $[-0.129,\ 0.034]$ & 0.808 & \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{\textwidth}\footnotesize\smallskip
+Notes: as Table~\ref{tab:disc}. ``Minus discovery'' is the hold-out estimate minus the discovery estimate, with a standard error combining both. Bootstrap $p$-values for the primary hold-out H1 to H5 are 0.862, 0.712, 0.110, 0.760 and 0.939.
+\end{minipage}
+\end{table}
+
+Table~\ref{tab:power}, computed after the run, puts the hold-out's power in numbers. At the realised standard errors, H1 would have detected a true coefficient of $-0.15$ only 27\% of the time, but a coefficient of the discovery size 66\% of the time, and an estimate as high as $+0.021$ would arise under a true $-0.261$ with probability $0.005$. Two one-sided tests against the registered and refreshed discovery values reject at $p\le0.008$ for both H1 and H2, which gives the heuristic rule of Section~\ref{sec:design} the form of a formal equivalence test \citep{lakens2017}, though it still treats the discovery value as fixed. The European date fixed effects test of Table~\ref{tab:d2} is sharper still: it would have detected a local coefficient of $-0.10$ with probability $0.88$.
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Power and equivalence of the hold-out tests (computed after the run)}\label{tab:power}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Power at a true coefficient of} & \multicolumn{2}{c}{Equivalence $p$ against} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Test & $-0.10$ & $-0.15$ & $-0.20$ & $-0.261$ & Sept.\ value & Nov.\ value \\
+\midrule
+H1 Threshold, primary hold-out & 0.15 & 0.27 & 0.44 & 0.66 & 0.005 & 0.005 \\
+H2 Calendar, primary hold-out & 0.29 & 0.57 & 0.81 & 0.96 & 0.004 & 0.008 \\
+D2 Threshold, eight European markets & 0.88 & 1.00 & 1.00 & 1.00 & $<0.001$ & $<0.001$ \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.92\textwidth}\footnotesize\smallskip
+Notes: two-sided tests at 5\%, normal approximation with each test's clustered standard error. Equivalence $p$ is the one-sided test that the true coefficient is no more negative than the discovery value: $-0.265$ (Threshold) and $-0.162$ (Calendar) registered from data to September 2026; $-0.261$ and $-0.144$ from data to November 2026. The D2 row uses the Threshold values.
+\end{minipage}
+\end{table}
+
+The one partial exception is state dependence. The volatility interaction has the expected sign and a 90\% interval just below zero, and it is not significantly different from the discovery estimate ($z=0.46$), but it is not significant on its own ($p=0.11$) or after adjustment. Section~\ref{sec:checks} shows that it does not survive controls for reversal.
+
+Table~\ref{tab:d2} reports the test of a local channel. Within the European hold-out markets, which all close at 17:30 CET, date fixed effects compare markets at the same moment, so whatever is common to the day is removed without the timing problems that arise when markets close hours apart. The local Threshold coefficient is close to zero in every version: for the four markets with their own bond ETFs, for all eight European markets, and with the four euro-bloc markets weighted to count as one. No local channel is claimed.
+
+\begin{table}[t]\centering\small
+\caption{Local channel: date fixed effects within European markets closing at 17:30 CET}\label{tab:d2}
+\begin{tabular}{lrrr}
+\toprule
+Markets & Threshold & $t$ & Bootstrap $p$ \\
+\midrule
+Switzerland, Italy, France, Spain & $+0.012$ & $0.22$ & 0.82 \\
+All eight European hold-out markets & $-0.011$ & $-0.36$ & 0.71 \\
+All eight, euro bloc weighted as one market & $-0.021$ & $-0.53$ & 0.60 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.8\textwidth}\footnotesize\smallskip
+Notes: main window. The full window gives $+0.010$, $-0.015$ and $-0.018$.
+\end{minipage}
+\end{table}
+
+\section{Registered checks}\label{sec:checks}
+
+The registered checks change none of these conclusions. In the primary hold-out, H1 and H2 stay at zero with Driscoll--Kraay standard errors \citep{driscoll1998}, without February to May 2020, and with bond ETFs including distributions. France, Italy and Spain give almost the same Threshold estimate on the euro-area bond ETF ($+0.143$) as on their own ($+0.135$), so the choice of bond leg does not matter. The equity-only placebo, which rebuilds the signal with bond returns set to zero, the 50/50 and 80/20 placebo portfolios, and a placebo that uses another hold-out market's signal are all null, as is the 60/40 signal estimated beside them. Splitting the signal by the sign of the drift, adding an interaction for quarter-end months, or conditioning on agreement with the US drift adds nothing; this family's Romano--Wolf $p$-values are 0.78 to 1.00.
+
+State dependence needs one qualification. With realised volatility measured in levels, not logs, the hold-out volatility interaction is $-0.112$ ($t=-2.41$). Once past 1-, 5- and 20-day returns, and their interactions with volatility, are added, it falls to $-0.058$ ($t=-0.76$), and with polynomial terms in cumulative returns to $-0.079$ ($t=-1.45$). In the hold-out, therefore, the weak state dependence cannot be separated from the stronger reversal after large moves in volatile markets that \citet{nagel2012} documents.
+
+The diagnostic that splits next-day returns into overnight and intraday parts has nothing to separate, since there is no hold-out effect to decline. The same-day US signal check does not apply, since no hold-out market closes after New York, and the volume control was not run because no equity ETF volume series was fixed in advance.
+
+\section{Registered descriptive analyses}\label{sec:desc}
+
+Amendment 10 also registered three descriptive analyses and a measure of tradability, all computed after the hold-out run. They carry no confirmatory weight.
+
+Table~\ref{tab:legs} runs H1 with the next-day equity return and the next-day bond return as separate dependent variables. In the discovery markets most of the effect sits in the equity leg ($-0.198$, $t=-2.69$), and bonds rise after an equity overweight ($+0.063$, $t=3.16$), as trading that sells equities and buys bonds would imply. In the primary hold-out the bond leg moves by a similar amount ($+0.051$, $t=2.07$), but the equity leg does not fall, so the equity-minus-bond coefficient is close to zero. In the euro bloc neither leg moves. The bond-leg coefficient is about the same in both samples, so the difference between them lies in the equity market.
+
+\begin{table}[t]\centering\small
+\caption{Threshold coefficient by leg, main window (registered, descriptive)}\label{tab:legs}
+\begin{tabular}{lrrr}
+\toprule
+Dependent variable, next day & Discovery five & Primary hold-out & Euro bloc \\
+\midrule
+Equity return & $-0.198$ $(-2.69)$ & $+0.071$ $(0.63)$ & $+0.053$ $(0.44)$ \\
+Bond return & $+0.063$ $(3.16)$ & $+0.051$ $(2.07)$ & $+0.001$ $(0.03)$ \\
+Equity minus bond & $-0.261$ $(-3.36)$ & $+0.021$ $(0.19)$ & $+0.052$ $(0.44)$ \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.85\textwidth}\footnotesize\smallskip
+Notes: base equation with the dependent variable replaced; $t$-statistics in brackets from standard errors clustered by date.
+\end{minipage}
+\end{table}
+
+The cost to rebalancers translates the coefficients into returns. A 60/40 investor that rebalances daily at the close trades away each day's drift; the next-day equity-minus-bond return predicted by the Threshold signal is what that investor would lose by trading a day late. At the pooled coefficients, the figure is 5.4 to 7.9 basis points of portfolio return a year in the discovery markets up to March 2023. After March 2023 the pooled discovery coefficient is $+0.137$, and the figure turns to $-1.0$ to $-2.3$ basis points. In the primary hold-out it is between $-0.6$ and $+2.3$ basis points in both periods, and in the euro bloc between $-0.9$ and $-1.5$. Appendix Table~\ref{tab:cost} gives each market.
+
+Tradability is measured by the \citet{abdi2017} spread estimate from daily close, high and low prices. Averaged over each market's years, it is 14 to 30 basis points for the equity indices and 8 to 11 basis points for the government bond ETFs, the Swiss bond ETF apart at 31. The discovery bond legs are yields, which have no traded spread. Appendix Table~\ref{tab:spreads} gives the averages and ranges, and the yearly figures are in the repository. The implied price impact, registered for the appendix only, is in Appendix Table~\ref{tab:impact}.
+
+\section{Why does the effect not travel?}\label{sec:why}
+
+Everything in this section was done after the hold-out results were known. It describes the pattern and narrows the candidate explanations; it does not test them.
+
+\subsection{Place or period?}
+
+The hold-out markets start in 2009 to 2013, the discovery markets in 1999 or 2002. If the effect had simply faded after 2013, the hold-out would be null for reasons of timing. Table~\ref{tab:period} shows that, taken as a whole, it has not faded in the discovery markets. Over 2013 to March 2023, the US, UK, Canada and Australia keep a Threshold coefficient of $-0.382$ ($t=-2.76$), at least as large as over the full window. The Calendar effect, by contrast, does weaken after 2013 in the discovery markets too, so its hold-out null is partly a matter of period.
+
+Figure~\ref{fig:rolling} shows how the Threshold effect is spread over time. In the four markets, the three-year estimate is $-0.49$ in the window ending December 2008, between $-0.04$ and $-0.31$ in windows ending 2015 to 2019, and between $-0.48$ and $-0.75$ in windows ending June 2020 to December 2022. The 2013 to 2023 estimate therefore rests mostly on the volatile years 2020 to 2022, in line with the state dependence of H3. Over the windows ending December 2020 to December 2022, the hold-out markets are between $+0.08$ and $+0.16$. The two groups are close in the calmer windows ending 2016 to 2019, where the hold-out markets lie between $-0.12$ and $+0.07$, and diverge in the volatile ones, so the difference is one of place, visible on the same dates. In windows ending December 2025 and June 2026 the four markets are positive as well ($+0.14$ and $+0.20$). This is the registered post-2023 change of H4 seen in time. It follows the circulation of \citet{harvey2025} in 2025, but the data cannot separate that from other changes over the same months.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{figures/rolling_threshold.pdf}
+\caption{Threshold coefficient over rolling three-year windows (exploratory). The base equation is estimated pooled within each group over windows ending every six months; hold-out windows are shown once at least four of the five markets are present. Bands are 90\% intervals from standard errors clustered by date.}\label{fig:rolling}
+\end{figure}
+
+\begin{table}[t]\centering\small
+\caption{Discovery markets over the hold-out's window (exploratory)}\label{tab:period}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Threshold} & \multicolumn{2}{c}{Calendar $\times$ last week} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Window & Estimate & $t$ & Estimate & $t$ \\
+\midrule
+1999 to March 2023 & $-0.313$ & $-3.96$ & $-0.190$ & $-3.13$ \\
+1999 to 2012 & $-0.280$ & $-3.03$ & $-0.228$ & $-3.26$ \\
+2013 to March 2023 & $-0.382$ & $-2.76$ & $-0.108$ & $-0.96$ \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.75\textwidth}\footnotesize\smallskip
+Notes: US, UK, Canada and Australia, pooled; standard errors clustered by date.
+\end{minipage}
+\end{table}
+
+\subsection{Which markets}
+
+Table~\ref{tab:single} gives single-market estimates. The effect is present in the US, UK, Canada and Australia; it is weak in Switzerland; and it is absent in the euro area, Korea and Germany. The four markets in the appendix block, which break the data rules, are shown for completeness only; New Zealand's estimate rests on 416 days and carries no weight here. Italy's positive estimate holds when the largest days, large bond-leg days or any single year are dropped, and it stays between $+0.21$ and $+0.31$ when any one of its 37 quarters is left out, so it does not come from the sovereign stress of a single episode. Without the 5\% of days with the widest Abdi--Ranaldo spreads it falls to $+0.17$ ($t=1.49$). The estimate is noisy, and none of these checks moves it below zero.
+
+\begin{table}[t]\centering\small
+\caption{Single-market Threshold estimates, main window (exploratory)}\label{tab:single}
+\begin{tabular}{lrrlrr}
+\toprule
+Market & Estimate & $t$ & Market & Estimate & $t$ \\
+\midrule
+United States & $-0.348$ & $-3.18$ & Korea & $-0.118$ & $-0.92$ \\
+United Kingdom & $-0.258$ & $-2.92$ & France & $+0.036$ & $0.24$ \\
+Canada & $-0.368$ & $-2.12$ & Spain & $+0.081$ & $0.58$ \\
+Australia & $-0.270$ & $-2.14$ & Italy & $+0.272$ & $1.98$ \\
+New Zealand$^{a}$ & $-0.764$ & $-2.88$ & Netherlands & $-0.039$ & $-0.25$ \\
+Switzerland & $-0.173$ & $-1.51$ & Belgium & $+0.096$ & $0.66$ \\
+Singapore$^{a}$ & $-0.204$ & $-1.45$ & Ireland & $+0.029$ & $0.21$ \\
+Sweden$^{a}$ & $-0.208$ & $-1.00$ & Portugal & $+0.127$ & $0.95$ \\
+Germany & $+0.127$ & $0.79$ & Japan$^{a}$ & $+0.042$ & $0.18$ \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.8\textwidth}\footnotesize\smallskip
+Notes: Newey--West $t$-statistics. $^{a}$ Outside the registered data rules; New Zealand has 416 days.
+\end{minipage}
+\end{table}
+
+\subsection{How long does the effect last?}
+
+A delayed response in the hold-out, from settlement, currency or auction timing, could hide an effect that a next-day test misses. Table~\ref{tab:lp} reports local projections of the equity-minus-bond return at horizons of one to ten days on the same signal. In the discovery markets the effect builds over three days, to a cumulative $-0.49$, and does not reverse within ten: the single-day coefficients beyond the third day are close to zero and the cumulative coefficient stays near $-0.55$. In the hold-out every coefficient is positive and insignificant, so there is no later response to find.
+
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Threshold coefficient by horizon (exploratory)}\label{tab:lp}
+\begin{tabular}{lrrrrr}
+\toprule
+Horizon in trading days & 1 & 2 & 3 & 5 & 10 \\
+\midrule
+\multicolumn{6}{l}{\emph{Discovery five: US, UK, Germany, Canada, Australia}} \\
+Return on day $h$ & $-0.261$ & $-0.140$ & $-0.090$ & $+0.067$ & $-0.018$ \\
+ & $(-3.10)$ & $(-2.16)$ & $(-1.54)$ & $(0.88)$ & $(-0.25)$ \\
+Cumulative return to day $h$ & $-0.261$ & $-0.401$ & $-0.491$ & $-0.547$ & $-0.558$ \\
+ & $(-3.10)$ & $(-3.26)$ & $(-3.33)$ & $(-2.85)$ & $(-1.84)$ \\
+\addlinespace
+\multicolumn{6}{l}{\emph{Primary hold-out: Switzerland, Korea, Italy, France, Spain}} \\
+Return on day $h$ & $+0.021$ & $+0.037$ & $+0.027$ & $+0.142$ & $+0.059$ \\
+ & $(0.23)$ & $(0.39)$ & $(0.32)$ & $(1.54)$ & $(0.69)$ \\
+Cumulative return to day $h$ & $+0.021$ & $+0.058$ & $+0.085$ & $+0.188$ & $+0.083$ \\
+ & $(0.23)$ & $(0.35)$ & $(0.39)$ & $(0.65)$ & $(0.19)$ \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.85\textwidth}\footnotesize\smallskip
+Notes: base equation with the dependent variable replaced; main window. $t$-statistics in brackets from Driscoll--Kraay standard errors, which allow for the overlap of cumulative returns.
+\end{minipage}
+\end{table}
+
+\subsection{Market characteristics}
+
+Table~\ref{tab:meta} in Appendix~\ref{app:meta} regresses each of fourteen markets' Threshold coefficients on its characteristics, weighting by inverse variance, with permutation $p$-values. Pension assets and market capitalisation relative to GDP, average realised volatility and the five-day variance ratio all line up with the coefficients. With fourteen points and characteristics that differ on average between the discovery and hold-out groups, the regression cannot separate a characteristic from the group, and the variance ratio and volatility are partly outcomes of the same trading that the signal measures. The registered pension interaction, estimated within each sample, is null in both, and the two largest pension sectors, in Switzerland and the Netherlands, show little or no effect. I report the table for completeness and draw no conclusion from its significant rows. Its null rows are more informative. The Abdi--Ranaldo spread \citep{abdi2017}, turnover and the share of high-volatility days are unrelated to the coefficients, which argues against simple liquidity or volatility-regime explanations.
+
+\subsection{The bond leg and the calendar}
+
+The hold-out's own government bond ETFs move closely with the euro-area ETF: the Threshold signals built on the two have correlations of 0.95 in France, Italy and Spain, and the daily bond returns 0.88, 0.72 and 0.85. In the UK, the signal built on the gilt ETF has a correlation of 0.94 with the yield-based signal. Days on which the equity market traded and the bond ETF has no price number between 3 and 39 per market, against 3,359 to 4,492 equity trading days. Measurement error in the bond leg is therefore too small to explain the gap between the hold-out and discovery estimates.
+
+\subsection{Candidate explanations}
+
+Three simple explanations can be set aside. The size of the pension sector does not separate the groups within either sample: the Netherlands and Switzerland have pension assets of 151\% and 167\% of GDP and show little or nothing, and H5 fails in both samples. The bond leg is not responsible, as Section~\ref{sec:checks} and the audit above show. A global portfolio is the third. If investors in the hold-out markets rebalanced a global portfolio, a signal built from a global equity index in local currency, lagged a day because its close includes the US close, would predict their returns; it does not ($-0.003$, $t=-0.04$).
+
+Several explanations remain open. One is the composition of the money that rebalances. The markets where the effect appears have large defined-contribution systems: in the Thinking Ahead Institute's 2026 study, defined contribution makes up 90\% of pension assets in Australia and 72\% in the US \citep{tai2026}. If such systems hold more domestic equity in balanced or target-date form than continental European pension funds, a local 60/40 portfolio would be a better proxy there. I have not tested this, because harmonised data on the domestic-equity share of pension and balanced-fund assets across these markets are not freely available. A second is the market close. Closing auctions now carry a large share of trading: on Euronext, the closing auction's share of on-book value rises from 25\% on ordinary days to 54\% on index rebalancing days \citep{euronext2025}. Auctions that absorb predictable flows efficiently could leave less pressure for the next day, although London and the US exchanges also run closing auctions, so auctions alone do not separate the groups. Third, the discovery sample includes 2008, where much of the state-dependent effect sits, while most of the hold-out does not, so differences in crisis exposure may matter even though the 2013 to 2023 comparison argues against period as the main cause. Fourth, index construction and sector weights differ widely across these markets, and so may the speed at which drift accumulates. Distinguishing these explanations needs fund-level holdings and closing-auction imbalance data, which I leave to future work.
+
+\section{Conclusion}
+
+The drift of a fixed-weight balanced portfolio predicts next-day equity-minus-bond returns in the US, UK, Canada and Australia, and the registered tests show the effect to be larger in volatile periods and weaker since March 2023. In a hold-out registered before its data were seen, it does not appear in Switzerland, Korea, Italy, France or Spain. The estimates are close to zero, their intervals exclude effects of the discovery size, and among European markets that close together local drift predicts nothing. The hold-out's volatility interaction has the discovery sign but cannot be separated from reversal after large moves.
+
+The exploratory evidence, all of it post hoc, adds two points. The gap between the groups appears on the same dates, mainly in 2020 to 2022, so it is a difference between markets more than between periods, and the bond data, aggregate pension assets and a global portfolio signal leave it unexplained. In windows ending after 2024, the effect has also gone from the original four markets.
+
+A predictor documented in the US, with US signals, therefore says little about whether the same mechanism operates in another market, and a design fixed in advance, with a rule for reading a null, makes that question answerable whichever way the data fall. For practitioners, an estimate of rebalancing pressure taken from US backtests or inferred from a market's pension assets should not be used to size trades or hedges elsewhere. Why the pressure appears in some markets and not in others remains open.
+
+\section*{Data availability statement}
+
+The registration documents, the code and every result file are archived in a public repository, available in anonymised form for review at \url{https://anonymous.4open.science/r/MarketsResearch-263E/}. Equity index and ETF prices are from Yahoo Finance and cannot be redistributed; the repository's scripts download them. Ten-year government bond yields are from the US Treasury, the Bank of England, the Bank of Canada, the Reserve Bank of Australia and the European Central Bank. Pension assets are from \citet{oecd2025}, and market capitalisation and turnover from the World Bank's World Development Indicators.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}\small
+
+\bibitem[Abdi and Ranaldo(2017)]{abdi2017}
+Abdi, F., \& Ranaldo, A. (2017). A simple estimation of bid-ask spreads from daily close, high, and low prices. \emph{The Review of Financial Studies, 30}(12), 4437--4480. \url{https://doi.org/10.1093/rfs/hhx084}
+
+\bibitem[Bogousslavsky and Muravyev(2023)]{bogousslavsky2023}
+Bogousslavsky, V., \& Muravyev, D. (2023). Who trades at the close? Implications for price discovery and liquidity. \emph{Journal of Financial Markets, 66}, Article 100852. \url{https://doi.org/10.1016/j.finmar.2023.100852}
+
+\bibitem[Brunnermeier and Pedersen(2009)]{brunnermeier2009}
+Brunnermeier, M. K., \& Pedersen, L. H. (2009). Market liquidity and funding liquidity. \emph{The Review of Financial Studies, 22}(6), 2201--2238. \url{https://doi.org/10.1093/rfs/hhn098}
+
+\bibitem[Camanho et~al.(2022)]{camanho2022}
+Camanho, N., Hau, H., \& Rey, H. (2022). Global portfolio rebalancing and exchange rates. \emph{The Review of Financial Studies, 35}(11), 5228--5274. \url{https://doi.org/10.1093/rfs/hhac023}
+
+\bibitem[Driscoll and Kraay(1998)]{driscoll1998}
+Driscoll, J. C., \& Kraay, A. C. (1998). Consistent covariance matrix estimation with spatially dependent panel data. \emph{The Review of Economics and Statistics, 80}(4), 549--560. \url{https://doi.org/10.1162/003465398557825}
+
+\bibitem[Etula et~al.(2020)]{etula2020}
+Etula, E., Rinne, K., Suominen, M., \& Vaittinen, L. (2020). Dash for cash: Monthly market impact of institutional liquidity needs. \emph{The Review of Financial Studies, 33}(1), 75--111. \url{https://doi.org/10.1093/rfs/hhz054}
+
+\bibitem[Euronext(2025)]{euronext2025}
+Euronext. (2025). \emph{Index rebalancing and auction imbalance: Keen to find the balance?} (Euronext Equities Playbook, November 2025).
+
+\bibitem[Gabaix and Koijen(2021)]{gabaix2022}
+Gabaix, X., \& Koijen, R. S. J. (2021). \emph{In search of the origins of financial fluctuations: The inelastic markets hypothesis} (NBER Working Paper No. 28967). National Bureau of Economic Research. \url{https://doi.org/10.3386/w28967}
+
+\bibitem[Harvey et~al.(2016)]{harvey2016}
+Harvey, C. R., Liu, Y., \& Zhu, H. (2016). \ldots\ and the cross-section of expected returns. \emph{The Review of Financial Studies, 29}(1), 5--68. \url{https://doi.org/10.1093/rfs/hhv059}
+
+\bibitem[Harvey et~al.(2025)]{harvey2025}
+Harvey, C. R., Mazzoleni, M., \& Melone, A. (2025). \emph{The unintended consequences of rebalancing} (NBER Working Paper No. 33554, revised January 2026). National Bureau of Economic Research. \url{https://doi.org/10.3386/w33554}
+
+\bibitem[Holm(1979)]{holm1979}
+Holm, S. (1979). A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics, 6}(2), 65--70.
+
+\bibitem[Lakens(2017)]{lakens2017}
+Lakens, D. (2017). Equivalence tests: A practical primer for \emph{t} tests, correlations, and meta-analyses. \emph{Social Psychological and Personality Science, 8}(4), 355--362. \url{https://doi.org/10.1177/1948550617697177}
+
+\bibitem[Lakonishok and Smidt(1988)]{lakonishok1988}
+Lakonishok, J., \& Smidt, S. (1988). Are seasonal anomalies real? A ninety-year perspective. \emph{The Review of Financial Studies, 1}(4), 403--425. \url{https://doi.org/10.1093/rfs/1.4.403}
+
+\bibitem[McConnell and Xu(2008)]{mcconnell2008}
+McConnell, J. J., \& Xu, W. (2008). Equity returns at the turn of the month. \emph{Financial Analysts Journal, 64}(2), 49--64. \url{https://doi.org/10.2469/faj.v64.n2.11}
+
+\bibitem[McLean and Pontiff(2016)]{mclean2016}
+McLean, R. D., \& Pontiff, J. (2016). Does academic research destroy stock return predictability? \emph{The Journal of Finance, 71}(1), 5--32. \url{https://doi.org/10.1111/jofi.12365}
+
+\bibitem[Nagel(2012)]{nagel2012}
+Nagel, S. (2012). Evaporating liquidity. \emph{The Review of Financial Studies, 25}(7), 2005--2039. \url{https://doi.org/10.1093/rfs/hhs066}
+
+\bibitem[OECD(2025)]{oecd2025}
+OECD. (2025). \emph{Pension markets in focus 2025}. OECD Publishing. \url{https://doi.org/10.1787/b095d0a0-en}
+
+\bibitem[Parker et~al.(2023)]{parker2023}
+Parker, J. A., Schoar, A., \& Sun, Y. (2023). Retail financial innovation and stock market dynamics: The case of target date funds. \emph{The Journal of Finance, 78}(5), 2673--2723. \url{https://doi.org/10.1111/jofi.13258}
+
+\bibitem[Romano and Wolf(2005)]{romano2005}
+Romano, J. P., \& Wolf, M. (2005). Stepwise multiple testing as formalized data snooping. \emph{Econometrica, 73}(4), 1237--1282. \url{https://doi.org/10.1111/j.1468-0262.2005.00615.x}
+
+\bibitem[Thinking Ahead Institute(2026)]{tai2026}
+Thinking Ahead Institute. (2026). \emph{Global pension assets study 2026}. WTW.
+
+\end{thebibliography}
+
+\appendix
+\section{Market screen}\label{app:screen}
+
+\begin{table}[h]\centering\small
+\caption{Hold-out screen, applied to bond data before any equity data were downloaded}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X}
+\toprule
+Outcome & Markets and reason \\
+\midrule
+Admitted (primary) & Switzerland, Korea, Italy, France, Spain \\
+Admitted (euro bloc) & Netherlands, Belgium, Ireland, Portugal, on the euro-area bond ETF \\
+Dropped at equity coverage & Austria (1.9\% of days missing against a 1\% limit); Finland (1.7\%; fallback index had a 273-day gap) \\
+Appendix only & Japan (17.8\% zero-return days against a 10\% limit); Singapore (15.4\%, and quasi-government holdings); Sweden (fund listed 2016, holds mortgage bonds); New Zealand (fund listed 2020) \\
+Excluded & Hong Kong (bond fund history on Yahoo only from 2024); Norway, Denmark (no local government bond ETF) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Appendix block outside the data rules}
+
+For Japan, Singapore, Sweden and New Zealand together, H1 is $-0.179$ ($t=-1.52$) and the D1 local part $-0.251$ ($t=-2.22$). Singapore's bond fund shows repeated daily moves of 5\% to 9\% in 2010 to 2015 that look like faulty prices, and New Zealand's sample is under two years, so I do not draw conclusions from this block.
+
+The registered pooled summary over all twenty markets with data, the discovery five included, is the least clean estimate and is descriptive only. It gives H1 $-0.116$ ($t=-1.43$), H2 $-0.076$ ($t=-1.41$), H3 $-0.099$ ($t=-2.52$, Romano--Wolf $p=0.051$), H4 $+0.164$ ($t=1.38$) and H5 $-0.108$ (bootstrap $p=0.044$, Holm $p=0.176$). In the common and local decomposition, the local part is $-0.163$ ($t=-2.39$) and the common part $-0.035$ ($t=-0.28$). The discovery markets, which carry the effect, have the longest windows and so weigh heavily in both.
+
+\section{Market characteristics and Threshold coefficients}\label{app:meta}
+
+\begin{table}[h]\centering\small
+\caption{Cross-market regression of Threshold coefficients on characteristics (exploratory)}\label{tab:meta}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Group mean} & Slope per & Permutation \\
+\cmidrule(lr){2-3}
+Characteristic & Discovery & Hold-out & standard deviation & $p$ \\
+\midrule
+Log pension assets / GDP & 4.24 & 3.36 & $-0.178$ & 0.0002 \\
+Log market capitalisation / GDP & 4.66 & 4.08 & $-0.164$ & 0.0006 \\
+Realised volatility, annualised & 0.158 & 0.169 & $+0.137$ & 0.009 \\
+Five-day variance ratio & 0.913 & 1.040 & $+0.124$ & 0.023 \\
+First-order autocorrelation & $-0.052$ & $0.009$ & $+0.083$ & 0.16 \\
+Log turnover & 3.93 & 4.19 & $+0.057$ & 0.36 \\
+Share of high-volatility days & 0.144 & 0.122 & $-0.026$ & 0.69 \\
+Abdi--Ranaldo spread (bp) & 20.9 & 20.2 & $+0.018$ & 0.79 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.9\textwidth}\footnotesize\smallskip
+Notes: fourteen markets: the five discovery markets, the five primary hold-out markets and the four euro-bloc markets (hold-out column). Each row is a separate weighted regression of the single-market Threshold coefficient on one characteristic, with weights equal to the inverse squared standard error; the slope is per standard deviation of the characteristic across markets. Permutation $p$ from 9,999 reshuffles of the characteristic. Return-based characteristics are measured over each market's main window; pension assets, market capitalisation and turnover are as in Section~\ref{sec:design}. High-volatility days have standardised log realised volatility above one. Every row is post hoc and confounded with the discovery and hold-out split.
+\end{minipage}
+\end{table}
+
+\section{Registered descriptive tables}\label{app:desc}
+
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Cost to a daily 60/40 rebalancer of trading a day late, basis points of portfolio return a year}\label{tab:cost}
+\begin{tabular}{lrrlrr}
+\toprule
+Market & To March 2023 & From March 2023 & Market & To March 2023 & From March 2023 \\
+\midrule
+United States & 7.9 & $-2.3$ & Korea & $-0.3$ & 2.3 \\
+United Kingdom & 6.6 & $-1.0$ & Italy & $-0.6$ & 0.5 \\
+Germany & 6.8 & $-1.9$ & France & $-0.5$ & 0.4 \\
+Canada & 5.9 & $-1.5$ & Spain & $-0.5$ & 0.4 \\
+Australia & 5.4 & $-1.1$ & Netherlands & $-1.0$ & $-0.9$ \\
+Switzerland & $-0.4$ & 0.4 & Belgium & $-1.1$ & $-1.0$ \\
+ & & & Ireland & $-1.3$ & $-1.5$ \\
+ & & & Portugal & $-1.2$ & $-1.0$ \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\textwidth}\footnotesize\smallskip
+Notes: $-b\,D_t\,\mathrm{Thr}_t$ averaged over days and multiplied by 252, where $D_t$ is the one-day drift of a 60/40 portfolio rebalanced daily and $b$ the pooled Threshold coefficient of the group (discovery five, primary hold-out, euro bloc) before 17 March 2023 or from 20 March 2023, from the H4 regression over the full window. A positive figure is a loss from trading a day late.
+\end{minipage}
+\end{table}
+
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Abdi--Ranaldo spread estimates, basis points}\label{tab:spreads}
+\begin{tabular}{lrrrlrrr}
+\toprule
+Equity index & Mean & Lowest year & Highest year & Bond ETF & Mean & Lowest year & Highest year \\
+\midrule
+United States & 27.0 & 7.2 & 65.9 & Switzerland & 30.7 & 15.0 & 71.7 \\
+United Kingdom & 19.2 & 0.0 & 54.1 & Korea & 10.3 & 2.2 & 21.5 \\
+Germany & 19.5 & 10.0 & 29.9 & Italy & 11.2 & 2.5 & 18.4 \\
+Canada & 16.9 & 1.7 & 53.0 & France & 7.9 & 4.4 & 11.4 \\
+Australia & 19.9 & 3.0 & 50.9 & Spain & 7.6 & 1.8 & 14.1 \\
+Switzerland & 16.1 & 6.8 & 29.4 & Euro-area (EUNH) & 8.9 & 3.9 & 19.2 \\
+Korea & 30.0 & 9.6 & 102.3 & & & & \\
+Italy & 29.5 & 21.0 & 49.9 & & & & \\
+France & 20.1 & 8.3 & 30.5 & & & & \\
+Spain & 19.0 & 7.3 & 34.9 & & & & \\
+Netherlands & 15.4 & 2.6 & 30.3 & & & & \\
+Belgium & 16.9 & 6.3 & 28.4 & & & & \\
+Ireland & 21.7 & 10.0 & 32.3 & & & & \\
+Portugal & 14.5 & 0.0 & 25.5 & & & & \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.95\textwidth}\footnotesize\smallskip
+Notes: monthly estimates from daily close, high and low prices, negative monthly values set to zero, averaged by year over each market's full window; mean of the yearly values. A zero is a year in which every monthly value was negative. The euro-area ETF figures are over the Netherlands' window.
+\end{minipage}
+\end{table}
+
+\begin{table}[h]\centering\small
+\caption{Implied price impact (registered for the appendix, descriptive)}\label{tab:impact}
+\begin{tabular}{lrrr}
+\toprule
+Market & Threshold coefficient & Pension assets / market cap. & Ratio \\
+\midrule
+United States & $-0.348$ & 0.72 & $-0.48$ \\
+Canada & $-0.368$ & 1.06 & $-0.35$ \\
+United Kingdom & $-0.258$ & 0.81 & $-0.32$ \\
+Korea & $-0.118$ & 0.38 & $-0.31$ \\
+Switzerland & $-0.173$ & 0.82 & $-0.21$ \\
+Australia & $-0.270$ & 1.37 & $-0.20$ \\
+Netherlands & $-0.039$ & 1.16 & $-0.03$ \\
+Ireland & $+0.029$ & 0.94 & $+0.03$ \\
+Belgium & $+0.096$ & 0.51 & $+0.19$ \\
+France & $+0.036$ & 0.15 & $+0.24$ \\
+Portugal & $+0.127$ & 0.50 & $+0.25$ \\
+Spain & $+0.081$ & 0.25 & $+0.33$ \\
+Italy & $+0.272$ & 0.43 & $+0.63$ \\
+Germany & $+0.127$ & 0.15 & $+0.86$ \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.9\textwidth}\footnotesize\smallskip
+Notes: single-market Threshold coefficient over the main window divided by pension assets relative to market capitalisation (end-2024 or nearest year). The registered denominator is pension assets held in equities; the equity allocation was not available in harmonised form, so total pension assets are used, which understates the ratio's size where pension funds hold less than all their assets in equities. Rebalancing quantities are not observed, so the ratio is not an estimate of demand elasticity.
+\end{minipage}
+\end{table}
+
+\section{Registration history}
+
+The original design for the UK and Germany was registered on 5 October 2026 and amended eight times as Canada and Australia were added and errors were corrected; one draft amendment was never approved. Amendment 10, committed on 28 December 2026 and revised before any hold-out data were downloaded, defines the design reported here, and its final form fixes the estimator, inference and windows. The pipeline that ran the hold-out was committed before the run. Every document records what had already been seen when it was written, including a timing error in the first run of the decomposition, which used signals from markets that close after the local close and was corrected before publication.
+
+\end{document}

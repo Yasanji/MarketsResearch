@@ -4,4 +4,4 @@ This branch is an anonymised copy of the folder `index-rebalancing` in the publi
 
 For the paper under review, the registration is `index-rebalancing/AMENDMENT10_FINAL.md` (with `AMENDMENT10.md` to `AMENDMENT10_3.md`, `A10_SCREEN.md` and `AMENDMENTS.md` for its history), the hold-out pipeline is `index-rebalancing/a10_pipeline.py`, and every result is logged in `index-rebalancing/RESULTS_LOG.md`.
 
-All files are in the folder `index-rebalancing/`, whose own README lists them.
+The anonymised manuscript is `index-rebalancing/paper/rebalancing_pressure_anonymised.pdf`, with its LaTeX source and figure beside it. All files are in the folder `index-rebalancing/`, whose own README lists them.
