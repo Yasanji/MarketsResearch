@@ -1,0 +1,28 @@
+test,true_beta,power_5pct_two_sided,prob_estimate_at_least_observed,note,tost_p
+"H1 Threshold, primary hold-out",0.0,0.04999579029644087,0.4262001291788464,,
+"H1 Threshold, primary hold-out",-0.1,0.14815616718644375,0.13726952437755235,,
+"H1 Threshold, primary hold-out",-0.15,0.27467625870947066,0.061055243741885756,,
+"H1 Threshold, primary hold-out",-0.2,0.4417353789679525,0.0227889395892652,,
+"H1 Threshold, primary hold-out",-0.261,0.657731285158866,0.00535048062875132,,
+"H1 Threshold, primary hold-out",-0.3,0.7763255670837709,0.0018310260747719243,,
+"H1 Threshold, primary hold-out",-0.4,0.9521880992795335,6.878224340423067e-05,,
+"H1 Threshold, primary hold-out",-0.265,,,TOST one-sided p against Sept 2026 registered bound,0.004818629932235141
+"H1 Threshold, primary hold-out",-0.261,,,TOST one-sided p against Nov 2026 refresh bound,0.00535048062875132
+"H2 Calendar, primary hold-out",0.0,0.04999579029644087,0.3476542328770369,,
+"H2 Calendar, primary hold-out",-0.1,0.2942801785169941,0.035172838556908004,,
+"H2 Calendar, primary hold-out",-0.15,0.5663468841098909,0.005889667386281161,,
+"H2 Calendar, primary hold-out",-0.2,0.8094950611037669,0.0006239588269856267,,
+"H2 Calendar, primary hold-out",-0.261,0.9591603655175234,2.132026365420092e-05,,
+"H2 Calendar, primary hold-out",-0.3,0.9891062198346533,1.6945237250043377e-06,,
+"H2 Calendar, primary hold-out",-0.4,0.9998972137126851,6.65003718758328e-10,,
+"H2 Calendar, primary hold-out",-0.162,,,TOST one-sided p against Sept 2026 registered bound,0.003584942711204353
+"H2 Calendar, primary hold-out",-0.144,,,TOST one-sided p against Nov 2026 refresh bound,0.0074746312183223695
+"D2 Threshold, eight European markets",0.0,0.04999579029644087,0.6412240186600399,,
+"D2 Threshold, eight European markets",-0.1,0.8848414037411123,0.0025725269483189983,,
+"D2 Threshold, eight European markets",-0.15,0.9972762920090303,6.0002262470826295e-06,,
+"D2 Threshold, eight European markets",-0.2,0.9999934695650672,1.2818015537874317e-09,,
+"D2 Threshold, eight European markets",-0.261,0.9999999998375471,1.5543122344752192e-15,,
+"D2 Threshold, eight European markets",-0.3,0.9999999999999724,0.0,,
+"D2 Threshold, eight European markets",-0.4,1.0,0.0,,
+"D2 Threshold, eight European markets",-0.265,,,TOST one-sided p against Sept 2026 registered bound,5.551115123125783e-16
+"D2 Threshold, eight European markets",-0.261,,,TOST one-sided p against Nov 2026 refresh bound,1.5543122344752192e-15

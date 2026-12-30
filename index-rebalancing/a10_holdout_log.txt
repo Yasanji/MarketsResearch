@@ -1,0 +1,50 @@
+^SSMI: first 2008-01-07, longest gap 3 weekdays, missing against bond calendar 0.25%, passes
+^KS11: first 2011-10-24, longest gap 6 weekdays, missing against bond calendar 0.00%, passes
+IITB.MI 2020-03-12: move -0.055 unexplained, kept
+FTSEMIB.MI: first 2012-09-05, longest gap 3 weekdays, missing against bond calendar 0.03%, passes
+^FCHI: first 2012-08-13, longest gap 3 weekdays, missing against bond calendar 0.03%, passes
+^IBEX: first 2012-05-08, longest gap 2 weekdays, missing against bond calendar 0.03%, passes
+^AEX: first 2009-04-20, longest gap 2 weekdays, missing against bond calendar 0.02%, passes
+^BFX: first 2009-04-20, longest gap 2 weekdays, missing against bond calendar 0.02%, passes
+^ATX: first 2009-04-20, longest gap 3 weekdays, missing against bond calendar 1.92%, FAILS
+AT: dropped, equity rule failed
+^OMXH25: first 2013-03-05, longest gap 3 weekdays, missing against bond calendar 1.72%, FAILS
+^OMXHPI: first 2009-04-20, longest gap 273 weekdays, missing against bond calendar 16.86%, FAILS
+FI: dropped, equity rule failed
+^ISEQ: first 2009-04-20, longest gap 2 weekdays, missing against bond calendar 0.98%, passes
+PSI20.LS: first 2013-04-30, longest gap 2 weekdays, missing against bond calendar 0.43%, passes
+^N225: first 2017-12-07, longest gap 6 weekdays, missing against bond calendar 0.68%, passes
+A35.SI 2010-07-07: move +0.093 unexplained, kept
+A35.SI 2010-07-08: move -0.056 unexplained, kept
+A35.SI 2010-07-22: move +0.091 unexplained, kept
+A35.SI 2010-07-26: move -0.050 unexplained, kept
+A35.SI 2010-09-22: move +0.082 unexplained, kept
+A35.SI 2010-09-24: move -0.064 unexplained, kept
+A35.SI 2011-05-04: move -0.071 unexplained, kept
+A35.SI 2011-08-17: move -0.062 unexplained, kept
+A35.SI 2011-08-22: move +0.063 unexplained, kept
+A35.SI 2011-08-23: move -0.060 unexplained, kept
+A35.SI 2011-08-24: move +0.056 unexplained, kept
+A35.SI 2011-08-26: move -0.067 unexplained, kept
+A35.SI 2011-08-29: move +0.055 unexplained, kept
+A35.SI 2011-08-31: move -0.054 unexplained, kept
+A35.SI 2011-09-01: move +0.057 unexplained, kept
+A35.SI 2011-09-02: move -0.050 unexplained, kept
+A35.SI 2011-09-07: move +0.090 unexplained, kept
+A35.SI 2011-09-08: move -0.083 unexplained, kept
+A35.SI 2011-09-19: move +0.093 unexplained, kept
+A35.SI 2011-09-21: move -0.087 unexplained, kept
+A35.SI 2011-09-22: move +0.070 unexplained, kept
+A35.SI 2011-09-23: move -0.059 unexplained, kept
+A35.SI 2011-12-15: move +0.058 unexplained, kept
+A35.SI 2011-12-16: move -0.052 unexplained, kept
+A35.SI 2012-10-24: move +0.056 unexplained, kept
+A35.SI 2012-10-25: move -0.054 unexplained, kept
+A35.SI 2012-12-07: move -0.060 unexplained, kept
+A35.SI 2013-11-11: move -0.052 unexplained, kept
+A35.SI 2013-11-12: move +0.050 unexplained, kept
+A35.SI 2015-03-12: move +0.074 unexplained, kept
+A35.SI 2015-03-13: move -0.066 unexplained, kept
+^STI: first 2008-01-02, longest gap 3 weekdays, missing against bond calendar 0.42%, passes
+^OMX: first 2016-02-09, longest gap 3 weekdays, missing against bond calendar 0.18%, passes
+^NZ50: first 2020-07-14, longest gap 3 weekdays, missing against bond calendar 0.06%, passes

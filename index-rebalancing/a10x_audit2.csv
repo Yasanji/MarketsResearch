@@ -1,0 +1,18 @@
+item,corr_signal,corr_bond_return,equity_days_without_bond,bond_days_without_equity,days,base,min,max,quarters,estimate,t,n
+FR: own bond ETF against euro-area ETF,0.954876882990109,0.8753747728904707,,,,,,,,,,
+IT: own bond ETF against euro-area ETF,0.948933214610273,0.7205578598965108,,,,,,,,,,
+ES: own bond ETF against euro-area ETF,0.9550309543130162,0.8465941190717388,,,,,,,,,,
+UK: gilt ETF against yield-implied bond return,0.944359292800708,0.8585854780879921,,,,,,,,,,
+CH: calendar,,,3.0,12.0,4492.0,,,,,,,
+KR: calendar,,,30.0,0.0,3459.0,,,,,,,
+IT: calendar,,,22.0,1.0,3359.0,,,,,,,
+FR: calendar,,,6.0,0.0,3403.0,,,,,,,
+ES: calendar,,,26.0,1.0,3470.0,,,,,,,
+NL: calendar,,,32.0,1.0,4255.0,,,,,,,
+BE: calendar,,,31.0,1.0,4254.0,,,,,,,
+IE: calendar,,,39.0,39.0,4224.0,,,,,,,
+PT: calendar,,,28.0,15.0,3463.0,,,,,,,
+IT: leave-one-quarter-out,,,,,,0.2724688632524793,0.21357177828936058,0.30520427075739825,37.0,,,
+IT: without the 5% widest-spread days,,,,,,0.2724688632524793,,,,0.16664725419381016,1.4873391110135445,2207.0
+NZ: leave-one-quarter-out,,,,,,-0.7643643550197641,-0.9360365091437696,-0.6731874003002992,7.0,,,
+NZ: without the 5% widest-spread days,,,,,,-0.7643643550197641,,,,-0.54674364410379,-2.0692422719386867,394.0
